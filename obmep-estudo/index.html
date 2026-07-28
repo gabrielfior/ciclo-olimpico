@@ -161,6 +161,39 @@
   .lesson ul.erros li { font-size: 13.5px; color: var(--muted); margin: 6px 0; line-height: 1.5; }
   .practice-h { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 20px 0 4px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
 
+  /* collapsible subsections inside a lesson (keeps mobile compact) */
+  .subsec { border: 1px solid var(--line); border-radius: 10px; margin: 10px 0 0; background: var(--raise); overflow: hidden; }
+  .subsec > summary { cursor: pointer; list-style: none; padding: 14px; font-size: 13.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+  .subsec > summary::-webkit-details-marker { display: none; }
+  .subsec > summary .a { font-family: var(--mono); color: var(--tc); transition: transform .2s; flex: none; }
+  .subsec[open] > summary .a { transform: rotate(90deg); }
+  .subsec > summary .cnt { margin-left: auto; font-family: var(--mono); font-size: 10.5px; color: var(--faint); font-weight: 500; }
+  .subsec > summary:hover { color: var(--tc); }
+  .subsec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+  .subbody { padding: 12px 14px 14px; }
+  .subbody > .exemplo:first-child, .subbody > .tecs:first-child { margin-top: 0; }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 720px) {
+    .top-inner { padding: 26px 16px 24px; }
+    .wrap { padding: 0 14px 90px; }
+    .controls-inner { padding: 0 14px; }
+    .controls { padding: 10px 0; }
+    h1 { font-size: 30px; }
+    .lede { font-size: 15.5px; }
+    .dash { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .topgrid, .weeks, .grid, .prog-grid { grid-template-columns: 1fr; }
+    .seg { width: 100%; }
+    .seg button { flex: 1 1 auto; text-align: center; padding: 9px 10px; }
+    .topcard .thead { padding: 15px; }
+    .zoom { padding: 13px 15px; }
+    .lessonbox { padding: 4px 12px 12px; }
+    .subbody { padding: 11px 12px 12px; }
+    .lesson p.intro { font-size: 14.5px; }
+    .qrow { padding: 12px 2px; }
+    .qmain .qsub { font-size: 14px; }
+  }
+
   /* weekly plan */
   .weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: start; }
   .week { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); border-top: 4px solid var(--wc, var(--brand)); }
@@ -586,27 +619,28 @@ function qRow(q){
       </div>
     </div></div>`;
 }
+function subsec(title, cnt, inner, open){
+  return `<details class="subsec"${open?" open":""}><summary><span class="a">▸</span> ${title}${cnt?`<span class="cnt">${cnt}</span>`:""}</summary><div class="subbody">${inner}</div></details>`;
+}
 function lessonHtml(lv, code){
   const L=(LESSONS[lv]||{})[code];
   if(!L) return `<p class="intro" style="color:var(--faint)">Aula em preparação para este tema.</p>`;
-  const conc=(L.conceitos||[]).map(c=>`<li>${esc(c)}</li>`).join("");
-  const tec=(L.tecnicas||[]).map(t=>`<div class="tec"><b>${esc(t.nome)}</b><span>${esc(t.texto)}</span></div>`).join("");
-  const ex=L.exemplo?`<h5>Exemplo resolvido</h5>
-    <div class="exemplo"><span class="eref">${esc(L.exemplo.ref)}</span>
+  const conc=`<ul class="concs">${(L.conceitos||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
+  const tec=`<div class="tecs">${(L.tecnicas||[]).map(t=>`<div class="tec"><b>${esc(t.nome)}</b><span>${esc(t.texto)}</span></div>`).join("")}</div>`;
+  const ex=L.exemplo?`<div class="exemplo"><span class="eref">${esc(L.exemplo.ref)}</span>
       <p class="enun">${esc(L.exemplo.enunciado)}</p>
       <details class="sol"><summary><span class="a">▸</span> Ver resolução passo a passo</summary>
         <div class="solbody"><ol>${(L.exemplo.resolucao||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div></details>
     </div>`:"";
-  const dd=(L.diveDeep||[]).map(d=>`<details class="dd"><summary><span class="a">▸</span> Aprofundar: ${esc(d.titulo)}</summary><div class="ddbody">${esc(d.texto)}</div></details>`).join("");
-  const err=(L.erros||[]).map(e=>`<li>${esc(e)}</li>`).join("");
-  return `<div class="lesson">
-    <p class="intro">${esc(L.intro)}</p>
-    <h5>Conceitos fundamentais</h5><ul class="concs">${conc}</ul>
-    <h5>Técnicas-chave</h5><div class="tecs">${tec}</div>
-    ${ex}
-    ${dd?`<h5>Para ir além (dive-deep)</h5>${dd}`:""}
-    ${err?`<h5>Erros comuns e dicas</h5><ul class="erros">${err}</ul>`:""}
-  </div>`;
+  const dd=(L.diveDeep||[]).map(d=>`<details class="dd"><summary><span class="a">▸</span> ${esc(d.titulo)}</summary><div class="ddbody">${esc(d.texto)}</div></details>`).join("");
+  const err=`<ul class="erros">${(L.erros||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`;
+  let h=`<p class="intro">${esc(L.intro)}</p>`;
+  h+=subsec("Conceitos fundamentais", (L.conceitos||[]).length, conc);
+  h+=subsec("Técnicas-chave", (L.tecnicas||[]).length, tec);
+  if(ex) h+=subsec("Exemplo resolvido · "+esc(L.exemplo.ref), "", ex);
+  if(dd) h+=subsec("Para ir além (dive-deep)", (L.diveDeep||[]).length, dd);
+  h+=subsec("Erros comuns e dicas", (L.erros||[]).length, err);
+  return `<div class="lesson">${h}</div>`;
 }
 function viewTopicos(){
   const lv=Number(state.focus), qs=questionsOf(lv);
@@ -625,8 +659,7 @@ function viewTopicos(){
       <button class="zoom" data-zoom><span class="z">▸</span> Abrir aula + ${tq.length} questões</button>
       <div class="lessonbox">
         ${lessonHtml(lv,code)}
-        <div class="practice-h">Pratique estas ${tq.length} questões</div>
-        ${tq.map(qRow).join("")}
+        ${subsec("Pratique estas questões", tq.length, tq.map(qRow).join(""))}
       </div>
     </div>`;
   }).join("");
