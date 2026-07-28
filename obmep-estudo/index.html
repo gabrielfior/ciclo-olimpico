@@ -6,55 +6,41 @@
 <title>OBMEP · Central de Estudos — 2ª Fase</title>
 <style>
   :root {
-    --bg: #f4f6f4;
-    --raise: #ffffff;
-    --ink: #14201a;
-    --muted: #55635b;
-    --faint: #8b968f;
-    --brand: #1f8a4c;         /* OBMEP-ish green, used with restraint */
-    --brand-ink: #14603a;
-    --brand-soft: rgba(31, 138, 76, 0.12);
-    --n1: #0e8a9c;            /* Nível 1 */
-    --n2: #6d4bd8;            /* Nível 2 */
-    --n3: #c9781f;            /* Nível 3 */
-    --line: rgba(20, 32, 26, 0.12);
-    --line-soft: rgba(20, 32, 26, 0.07);
-    --shadow: 0 16px 40px -22px rgba(15, 40, 25, 0.5), 0 2px 6px -3px rgba(15, 40, 25, 0.2);
-    --ok: #1f8a4c;
+    --bg: #f4f6f4; --raise: #ffffff; --ink: #14201a; --muted: #55635b; --faint: #8b968f;
+    --brand: #1f8a4c; --brand-ink: #14603a; --brand-soft: rgba(31,138,76,0.12);
+    --n1: #0e8a9c; --n2: #6d4bd8; --n3: #c9781f;
+    --line: rgba(20,32,26,0.12); --line-soft: rgba(20,32,26,0.07);
+    --shadow: 0 16px 40px -22px rgba(15,40,25,0.5), 0 2px 6px -3px rgba(15,40,25,0.2);
+    --dF: #2f9e44; --dM: #c9781f; --dD: #d1495b;
     --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0d1411; --raise: #131d18; --ink: #e7efe9; --muted: #9aa79f; --faint: #6a766e;
-      --brand: #38c47a; --brand-ink: #8fe6b6; --brand-soft: rgba(56, 196, 122, 0.16);
+      --brand: #38c47a; --brand-ink: #8fe6b6; --brand-soft: rgba(56,196,122,0.16);
       --n1: #2fc0d3; --n2: #a48bff; --n3: #e9a94b;
-      --line: rgba(231, 239, 233, 0.15); --line-soft: rgba(231, 239, 233, 0.08);
+      --line: rgba(231,239,233,0.15); --line-soft: rgba(231,239,233,0.08);
       --shadow: 0 20px 46px -22px rgba(0,0,0,0.7), 0 2px 8px -3px rgba(0,0,0,0.6);
-      --ok: #38c47a;
+      --dF: #4ade80; --dM: #e9a94b; --dD: #f4808f;
     }
   }
   :root[data-theme="light"] {
-    --bg: #f4f6f4; --raise: #ffffff; --ink: #14201a; --muted: #55635b; --faint: #8b968f;
-    --brand: #1f8a4c; --brand-ink: #14603a; --brand-soft: rgba(31,138,76,0.12);
-    --n1: #0e8a9c; --n2: #6d4bd8; --n3: #c9781f;
-    --line: rgba(20,32,26,0.12); --line-soft: rgba(20,32,26,0.07);
-    --shadow: 0 16px 40px -22px rgba(15,40,25,0.5), 0 2px 6px -3px rgba(15,40,25,0.2); --ok:#1f8a4c;
+    --bg:#f4f6f4;--raise:#fff;--ink:#14201a;--muted:#55635b;--faint:#8b968f;--brand:#1f8a4c;--brand-ink:#14603a;--brand-soft:rgba(31,138,76,.12);
+    --n1:#0e8a9c;--n2:#6d4bd8;--n3:#c9781f;--line:rgba(20,32,26,.12);--line-soft:rgba(20,32,26,.07);
+    --shadow:0 16px 40px -22px rgba(15,40,25,.5),0 2px 6px -3px rgba(15,40,25,.2);--dF:#2f9e44;--dM:#c9781f;--dD:#d1495b;
   }
   :root[data-theme="dark"] {
-    --bg: #0d1411; --raise: #131d18; --ink: #e7efe9; --muted: #9aa79f; --faint: #6a766e;
-    --brand: #38c47a; --brand-ink: #8fe6b6; --brand-soft: rgba(56,196,122,0.16);
-    --n1: #2fc0d3; --n2: #a48bff; --n3: #e9a94b;
-    --line: rgba(231,239,233,0.15); --line-soft: rgba(231,239,233,0.08);
-    --shadow: 0 20px 46px -22px rgba(0,0,0,0.7), 0 2px 8px -3px rgba(0,0,0,0.6); --ok:#38c47a;
+    --bg:#0d1411;--raise:#131d18;--ink:#e7efe9;--muted:#9aa79f;--faint:#6a766e;--brand:#38c47a;--brand-ink:#8fe6b6;--brand-soft:rgba(56,196,122,.16);
+    --n1:#2fc0d3;--n2:#a48bff;--n3:#e9a94b;--line:rgba(231,239,233,.15);--line-soft:rgba(231,239,233,.08);
+    --shadow:0 20px 46px -22px rgba(0,0,0,.7),0 2px 8px -3px rgba(0,0,0,.6);--dF:#4ade80;--dM:#e9a94b;--dD:#f4808f;
   }
-
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 100px; }
 
-  /* header */
   header.top { border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--brand-soft), transparent); }
   .top-inner { max-width: 1080px; margin: 0 auto; padding: 34px 20px 30px; }
   .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brand); margin: 0 0 12px; display:flex; align-items:center; gap:10px; }
@@ -62,9 +48,8 @@
   .kicker .theme:hover { border-color: var(--brand); color: var(--ink); }
   h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 800; text-wrap: balance; }
   h1 em { color: var(--brand); font-style: normal; }
-  .lede { font-size: 17px; color: var(--muted); max-width: 58ch; margin: 0; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 60ch; margin: 0; }
 
-  /* dashboard strip */
   .dash { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 26px; }
   .card-metric { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
   .card-metric .label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
@@ -74,11 +59,10 @@
   .bar { height: 8px; border-radius: 999px; background: var(--line-soft); overflow: hidden; margin-top: 12px; }
   .bar > i { display: block; height: 100%; background: var(--brand); border-radius: 999px; transition: width .3s; }
 
-  /* view switch */
   .controls { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line-soft); margin-top: 30px; padding: 12px 0; }
   .controls-inner { max-width: 1080px; margin: 0 auto; padding: 0 20px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
-  .seg { display: inline-flex; background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; }
-  .seg button { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--muted); background: transparent; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+  .seg { display: inline-flex; background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+  .seg button { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--muted); background: transparent; border: none; border-radius: 8px; padding: 8px 13px; cursor: pointer; white-space: nowrap; }
   .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; }
   @media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { color: #06120c; } }
   :root[data-theme="dark"] .seg button[aria-pressed="true"] { color: #06120c; }
@@ -93,7 +77,6 @@
   .group-title { font-size: 13px; font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 32px 0 14px; display: flex; align-items: baseline; gap: 10px; }
   .group-title b { color: var(--ink); font-size: 20px; font-family: var(--sans); letter-spacing: -0.01em; }
 
-  /* exam grid */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
   .exam { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; position: relative; border-left: 4px solid var(--lv); }
   .exam.done { opacity: .62; }
@@ -109,40 +92,74 @@
   .btn.prova { background: var(--brand); color: #fff; border-color: var(--brand); }
   .btn.prova:hover { filter: brightness(1.07); }
   .btn.disabled { opacity: .4; pointer-events: none; }
-  .checks { display: flex; gap: 16px; border-top: 1px solid var(--line-soft); padding-top: 11px; }
+  .checks { display: flex; gap: 16px; border-top: 1px solid var(--line-soft); padding-top: 11px; flex-wrap: wrap; }
   .checks label { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); cursor: pointer; user-select: none; }
   .checks input { accent-color: var(--brand); width: 15px; height: 15px; }
-  .done-flag { position: absolute; top: 14px; right: 14px; font-size: 12px; color: var(--ok); font-weight: 700; opacity: 0; }
+  .done-flag { position: absolute; top: 14px; right: 14px; font-size: 12px; color: var(--brand); font-weight: 700; opacity: 0; }
   .exam.done .done-flag { opacity: 1; }
 
-  /* study plan */
-  .planbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
-  .planbar .flabel { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
-  .weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-  .week { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
-  .week h4 { margin: 0 0 3px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
-  .week .wtag { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--brand); border-radius: 5px; padding: 2px 7px; }
-  .week .focus { font-size: 12.5px; color: var(--faint); margin: 0 0 12px; }
+  /* level selector bar (Tópicos / Plano) */
+  .levelbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+  .levelbar .flabel { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .levelbar .hint { color: var(--faint); font-size: 13px; }
+
+  /* topic cards + drill-down */
+  .topgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; align-items: start; }
+  .topcard { background: var(--raise); border: 1px solid var(--line); border-left: 4px solid var(--tc); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+  .topcard .thead { padding: 16px 18px; }
+  .topcard h3 { margin: 0; font-size: 16px; font-weight: 750; color: var(--tc); }
+  .topcard .tcount { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-top: 3px; }
+  .tdist { display: inline-flex; gap: 5px; margin-top: 10px; }
+  .dtag { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; color: #fff; }
+  .dtag.f { background: var(--dF); } .dtag.m { background: var(--dM); } .dtag.d { background: var(--dD); }
+  @media (prefers-color-scheme: dark){ .dtag { color: #06120c; } }
+  :root[data-theme="dark"] .dtag { color:#06120c; } :root[data-theme="light"] .dtag { color:#fff; }
+  .tdica { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+  .zoom { width: 100%; text-align: left; font-family: var(--sans); font-size: 13px; font-weight: 650; color: var(--tc); background: color-mix(in srgb, var(--tc) 9%, transparent); border: none; border-top: 1px solid var(--line-soft); padding: 12px 18px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  .zoom .z { transition: transform .2s; font-family: var(--mono); }
+  .topcard.open .zoom .z { transform: rotate(90deg); }
+  .qlist { display: none; padding: 4px 14px 14px; }
+  .topcard.open .qlist { display: block; }
+  .qrow { display: grid; grid-template-columns: auto auto 1fr; gap: 8px 10px; align-items: start; padding: 11px 4px; border-bottom: 1px solid var(--line-soft); }
+  .qrow:last-child { border-bottom: none; }
+  .qrow input { grid-row: 1; accent-color: var(--brand); width: 15px; height: 15px; margin-top: 3px; }
+  .qref { grid-row: 1; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; height: fit-content; }
+  .qmain { grid-column: 3; grid-row: 1; }
+  .qmain .qsub { font-size: 13.5px; font-weight: 600; }
+  .qmain .qsum { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .qmeta { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+  .dpill { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+  .dpill.f { color: var(--dF); border: 1px solid var(--dF); } .dpill.m { color: var(--dM); border: 1px solid var(--dM); } .dpill.d { color: var(--dD); border: 1px solid var(--dD); }
+  .qtech { font-size: 11.5px; color: var(--faint); font-style: italic; }
+  .qlinks a { font-size: 11.5px; text-decoration: none; color: var(--brand-ink); font-weight: 600; margin-right: 10px; }
+  .qrow.done .qmain .qsub { text-decoration: line-through; opacity: .55; }
+
+  /* weekly plan */
+  .weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; align-items: start; }
+  .week { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); border-top: 4px solid var(--wc, var(--brand)); }
+  .week h4 { margin: 0 0 3px; font-size: 15.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .week .wtag { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--wc, var(--brand)); border-radius: 5px; padding: 2px 7px; }
+  @media (prefers-color-scheme: dark){ .week .wtag { color:#06120c; } }
+  :root[data-theme="dark"] .week .wtag { color:#06120c; } :root[data-theme="light"] .week .wtag { color:#fff; }
+  .week .focus { font-size: 12.5px; color: var(--muted); margin: 4px 0 12px; line-height: 1.5; }
   .week ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
   .week li { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; color: var(--muted); }
   .week li input { margin-top: 2px; accent-color: var(--brand); width: 15px; height: 15px; flex: none; }
   .week li a { color: var(--brand-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--brand) 40%, transparent); }
-  .week li.done span { text-decoration: line-through; opacity: .6; }
+  .week li.done .lbl { text-decoration: line-through; opacity: .6; }
+  .week li .qtag { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; margin-right: 2px; }
 
-  /* progresso view */
-  .prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 26px; }
+  .prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 26px; }
   .prog-card { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
   .prog-card .t { font-family: var(--mono); font-size: 10.5px; letter-spacing:.12em; text-transform: uppercase; color: var(--faint); }
   .prog-card .n { font-size: 26px; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
   .pending { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
   .pending h3 { margin: 0 0 12px; font-size: 15px; }
-  .pending ul { margin: 0; padding-left: 18px; }
-  .pending li { font-size: 14px; color: var(--muted); margin: 6px 0; }
+  .pending ul { margin: 0; padding-left: 18px; } .pending li { font-size: 14px; color: var(--muted); margin: 6px 0; }
   .pending a { color: var(--brand-ink); font-weight: 600; }
   .reset { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--faint); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
-  .reset:hover { border-color: #c0392b; color: #c0392b; }
+  .reset:hover { border-color: var(--dD); color: var(--dD); }
 
-  /* extras */
   details.extras { margin-top: 40px; border: 1px solid var(--line); border-radius: 14px; background: var(--raise); }
   details.extras > summary { cursor: pointer; list-style: none; padding: 16px 18px; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 10px; }
   details.extras > summary::-webkit-details-marker { display: none; }
@@ -157,8 +174,7 @@
   footer { margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); line-height: 1.7; }
   footer a { color: var(--brand-ink); }
   .hidden { display: none !important; }
-
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -169,8 +185,7 @@
       <button class="theme" id="themeBtn" type="button">☾ Tema</button>
     </p>
     <h1>Rumo à <em>2ª Fase</em> da OBMEP</h1>
-    <p class="lede">Todas as provas e soluções da 2ª fase de 2021 a 2025, organizadas para você treinar nos próximos dois meses. Escolha como visualizar, siga o plano de 8 semanas e marque seu progresso — tudo salvo neste navegador.</p>
-
+    <p class="lede">Provas e soluções da 2ª fase (2021–2025), com as <b>90 questões classificadas por tema e dificuldade</b>. Estude por tópico, siga o plano de 8 semanas temático e acompanhe seu progresso — tudo salvo neste navegador.</p>
     <div class="dash">
       <div class="card-metric">
         <div class="label">Data da sua prova</div>
@@ -178,19 +193,19 @@
         <div class="sub" id="countdown">—</div>
       </div>
       <div class="card-metric">
-        <div class="label">Provas de 2ª fase</div>
-        <div class="big" id="mTotal">15</div>
-        <div class="sub">5 edições × 3 níveis (2021–2025)</div>
+        <div class="label">Questões catalogadas</div>
+        <div class="big" id="mTotal">90</div>
+        <div class="sub">5 anos × 3 níveis × 6 questões</div>
       </div>
       <div class="card-metric">
-        <div class="label">Seu progresso</div>
+        <div class="label">Questões praticadas</div>
         <div class="big"><span id="mPct">0</span>%</div>
         <div class="bar"><i id="mBar" style="width:0%"></i></div>
       </div>
       <div class="card-metric">
-        <div class="label">Provas concluídas</div>
-        <div class="big"><span id="mDone">0</span><span style="font-size:16px;color:var(--faint)"> / <span id="mTot2">15</span></span></div>
-        <div class="sub">prova feita + soluções revisadas</div>
+        <div class="label">Feitas</div>
+        <div class="big"><span id="mDone">0</span><span style="font-size:16px;color:var(--faint)"> / <span id="mTot2">90</span></span></div>
+        <div class="sub">marque ao resolver cada questão</div>
       </div>
     </div>
   </div>
@@ -199,9 +214,10 @@
 <div class="controls">
   <div class="controls-inner">
     <div class="seg" id="viewSeg" role="tablist">
-      <button data-view="ano" aria-pressed="true">Por ano</button>
-      <button data-view="nivel" aria-pressed="false">Por nível</button>
+      <button data-view="topicos" aria-pressed="true">Tópicos</button>
       <button data-view="plano" aria-pressed="false">Plano · 8 semanas</button>
+      <button data-view="ano" aria-pressed="false">Provas por ano</button>
+      <button data-view="nivel" aria-pressed="false">Por nível</button>
       <button data-view="progresso" aria-pressed="false">Progresso</button>
     </div>
     <div class="filters" id="filters">
@@ -231,65 +247,165 @@
   </details>
 
   <footer>
-    <b>Central de estudos não-oficial.</b> Todos os arquivos são materiais oficiais da OBMEP, apenas organizados aqui com links para o
+    <b>Central de estudos não-oficial.</b> Arquivos oficiais da OBMEP, organizados aqui com links para o
     <a href="https://www.obmep.org.br/provas.htm" target="_blank" rel="noopener">acervo oficial (obmep.org.br)</a>.
-    As provas abrem no Google Drive da própria OBMEP. Níveis: <b>1</b> = 6º/7º ano · <b>2</b> = 8º/9º ano · <b>3</b> = Ensino Médio.
-    Seu progresso e plano ficam salvos apenas neste navegador (localStorage).
+    A classificação por tema/dificuldade foi feita a partir da leitura das soluções e pode conter imprecisões de fronteira entre temas.
+    Níveis: <b>1</b> = 6º/7º ano · <b>2</b> = 8º/9º ano · <b>3</b> = Ensino Médio. Progresso salvo apenas neste navegador.
   </footer>
 </div>
 
 <script>
-/* ------------------------------------------------------------------
-   Dados verificados (extraídos do acervo oficial obmep.org.br).
-   Todos os links são páginas /view no Google Drive da OBMEP.
-   ------------------------------------------------------------------ */
-const EDITIONS = { 2021: "16ª", 2022: "17ª", 2023: "18ª", 2024: "19ª", 2025: "20ª" };
+/* ============================ DADOS ============================ */
+const EDITIONS = { 2021:"16ª", 2022:"17ª", 2023:"18ª", 2024:"19ª", 2025:"20ª" };
 const NIVEIS = {
-  1: { nome: "Nível 1", desc: "6º e 7º ano do Ensino Fundamental" },
-  2: { nome: "Nível 2", desc: "8º e 9º ano do Ensino Fundamental" },
-  3: { nome: "Nível 3", desc: "Ensino Médio" },
+  1:{nome:"Nível 1", desc:"6º e 7º ano do Ensino Fundamental"},
+  2:{nome:"Nível 2", desc:"8º e 9º ano do Ensino Fundamental"},
+  3:{nome:"Nível 3", desc:"Ensino Médio"},
+};
+const LV = { 1:"var(--n1)", 2:"var(--n2)", 3:"var(--n3)" };
+
+// Tópicos: código -> {nome, cor, ordem pedagógica, dica de estudo}
+const TOPICS = {
+  CC:{nome:"Contagem e Combinatória", cor:"#2563eb", ord:1, dica:"Domine o princípio multiplicativo e a divisão em casos; treine contagem por complemento e cuidado com repetições (simetrias, giros e reflexões)."},
+  TN:{nome:"Aritmética e Teoria dos Números", cor:"#0e8a9c", ord:2, dica:"Reforce divisibilidade, restos (aritmética modular), mdc/mmc e fatoração. Muitos problemas saem de analisar múltiplos e paridade."},
+  GE:{nome:"Geometria", cor:"#c9781f", ord:3, dica:"Pratique áreas por decomposição, semelhança e Pitágoras. Desenhe sempre e procure triângulos de mesma base/altura."},
+  AL:{nome:"Álgebra e Equações", cor:"#6d4bd8", ord:4, dica:"Traduza o enunciado em equações e explore somas totais e diferenças. Sistemas resolvem tabelas e quadros numéricos."},
+  LO:{nome:"Lógica e Raciocínio", cor:"#d1495b", ord:5, dica:"Procure invariantes (paridade!), argumente por casos e por absurdo. Organize deduções em tabelas de possibilidades."},
+  SP:{nome:"Sequências e Padrões", cor:"#2f9e44", ord:6, dica:"Identifique o período/padrão e generalize. Use 10ⁿ−1 e somas telescópicas."},
+  PE:{nome:"Probabilidade e Estatística", cor:"#7048b6", ord:7, dica:"Conte casos favoráveis sobre possíveis com cuidado; use simetria, permutações e probabilidade condicional em etapas."},
 };
 
-// prova / soluções por edição. fase: 2 = segunda fase (foco), 1 = primeira fase.
+// Provas (links Google Drive oficiais). fase 2 = segunda fase.
 const EXAMS = [
-  // ---- 2ª FASE (foco principal) ----
-  { year:2021, fase:2, nivel:1, prova:"https://drive.google.com/file/d/1lHgErZPzzjSzYTiD212v1W3vZe-lptQ7/view", sol:"https://drive.google.com/file/d/1djKMDuDN2IL0CrXjJtZNvLrMyYiqS5LJ/view" },
-  { year:2021, fase:2, nivel:2, prova:"https://drive.google.com/file/d/16PzjjRpXTNydoBOj_DVnSMxHKDDWVhBr/view", sol:"https://drive.google.com/file/d/1sJbNTU53NVEedIhqWsVpa6PViQ3GYKor/view" },
-  { year:2021, fase:2, nivel:3, prova:"https://drive.google.com/file/d/13btz02PzpMuoszYnZ-vvXlzFaK5SpZqk/view", sol:"https://drive.google.com/file/d/1PkhTonb5N3cdTcOI2o0g-vW7xk4CpJKp/view" },
-
-  { year:2022, fase:2, nivel:1, prova:"https://drive.google.com/file/d/1qtJh6kcxjutTwM9NCqxnRfipeNlEWL4V/view", sol:"https://drive.google.com/file/d/1DWsI1oSF450IvM-QZ0pNNYpohR-3WclI/view" },
-  { year:2022, fase:2, nivel:2, prova:"https://drive.google.com/file/d/14cX3bxHSCwAZzmpmiYU4e2lhcMjZTGUO/view", sol:"https://drive.google.com/file/d/12veC4OHVch2RMgiNe13wKHNGAQBR8B0Z/view" },
-  { year:2022, fase:2, nivel:3, prova:"https://drive.google.com/file/d/1qJse43cBFnvE_FHDF2qk8wPLeiDcnCF9/view", sol:"https://drive.google.com/file/d/19dbDWsw456MWk-z8YE2s-EJc_k4IncQy/view" },
-
-  { year:2023, fase:2, nivel:1, prova:"https://drive.google.com/file/d/1TCtUWruWWr6UMvWlGXZJchKPK25ufWYX/view", sol:"https://drive.google.com/file/d/1XzLbFPwYid7vlL1n3fV3qSFttZ9j_6Og/view" },
-  { year:2023, fase:2, nivel:2, prova:"https://drive.google.com/file/d/1yYojVG1kRvVq3jofiMfSh9haMqXAotJJ/view", sol:"https://drive.google.com/file/d/1mz2C09Ikpz5TZ9cjkzNlM_h8mHy-F90Z/view" },
-  { year:2023, fase:2, nivel:3, prova:"https://drive.google.com/file/d/1r08i1KPJQsMcuVllgSpOPm5Hd23G13xH/view", sol:"https://drive.google.com/file/d/1FFNimpSo0rPrkupU4cTGDyjmhpTni57R/view" },
-
-  { year:2024, fase:2, nivel:1, prova:"https://drive.google.com/file/d/1AtEuTwqIQUyxqKnj8rznB-l7yV7U5Zx3/view", sol:"https://drive.google.com/file/d/1qNpWGJINbK3FKtjYvgcEy8YuLSFQMiWX/view" },
-  { year:2024, fase:2, nivel:2, prova:"https://drive.google.com/file/d/15cWqUjTams81jua8Uu0_28jJwbeoNolg/view", sol:"https://drive.google.com/file/d/1FVzJdz7HRam_Sv_Cx92aXeEk4I7SpazT/view" },
-  { year:2024, fase:2, nivel:3, prova:"https://drive.google.com/file/d/1Ol0N3LOBlZu3wnUbKMHJovuooVhlBsg0/view", sol:"https://drive.google.com/file/d/1qOhNYAZsrXLP2sGQbXnfMAMISQehL7Om/view" },
-
-  { year:2025, fase:2, nivel:1, prova:"https://drive.google.com/file/d/1zgEC42MpOvoNDaY2bK-_GSOPZ2lT18Mu/view", sol:"https://drive.google.com/file/d/1ft0qZVIc1BQD3J9m2d1BZiY4looLxQt7/view" },
-  { year:2025, fase:2, nivel:2, prova:"https://drive.google.com/file/d/1gMSvaFnFftBPRR5bmRKeXo1ZOfjmsHvO/view", sol:"https://drive.google.com/file/d/1SK4f8X5VdzROj8clhzXhSeE63OGNEX3c/view" },
-  { year:2025, fase:2, nivel:3, prova:"https://drive.google.com/file/d/1h70Hw1tE_pKUYMHyNiWsvTn1SaoH-Qcg/view", sol:"https://drive.google.com/file/d/1WCp5pEm9BKpR4E4EeV4o_aLhq6wrROnH/view" },
-
-  // ---- 1ª FASE (treino extra; 2021 não teve 1ª fase) ----
-  { year:2022, fase:1, nivel:1, prova:"https://drive.google.com/file/d/1JguYNwwXsohIb8mfIiZwP6ZHB2pN7A_J/view", sol:"https://drive.google.com/file/d/1LTqK7WuEuwUUGL2re9lLUsfVOIH3hR7s/view" },
-  { year:2022, fase:1, nivel:2, prova:"https://drive.google.com/file/d/1c42JXFwxQaxg_UDSDGd0Ot56Ues7hIqh/view", sol:"https://drive.google.com/file/d/1nLw_ak5QO8c5qKCGiEK7El-s1BBm6e1w/view" },
-  { year:2022, fase:1, nivel:3, prova:"https://drive.google.com/file/d/1qf2EYY7W6oDsVSM1JhMj_KMNxVl0mLIl/view", sol:"https://drive.google.com/file/d/1_UjTOp8KgEGOdSOwsqRM64wjSjTi59Q3/view" },
-
-  { year:2023, fase:1, nivel:1, prova:"https://drive.google.com/file/d/1FmsUWfm05YtfrWLZIn0edsAArpXonxF0/view", sol:"https://drive.google.com/file/d/10UtBGT0gMBepL8rpZIO62175tuzjguEh/view" },
-  { year:2023, fase:1, nivel:2, prova:"https://drive.google.com/file/d/1jR7LoupLvuEvZYdclIGGfyi9dc9ryIvV/view", sol:"https://drive.google.com/file/d/1OvkQTJOquHW-GosgbO7oCZoEDN6zm3NS/view" },
-  { year:2023, fase:1, nivel:3, prova:"https://drive.google.com/file/d/1cdwyAg-QTqrdClnqFB1EFXk3oBiY3mC6/view", sol:"https://drive.google.com/file/d/1HTYia6jGBO7IMvq-lpeovkEdDwahl43u/view" },
-
-  { year:2024, fase:1, nivel:1, prova:"https://drive.google.com/file/d/1z_MitHVqapoI4mPcW14-8Teo8QvLdFhg/view", sol:"https://drive.google.com/file/d/10TMXuObE2y0mJ9LEQvQh-Qu3QSVkupbg/view" },
-  { year:2024, fase:1, nivel:2, prova:"https://drive.google.com/file/d/1c6jxvTI9ZMvhws13XDbC6PSWR644u0be/view", sol:"https://drive.google.com/file/d/1O-XDh4-Q2kjmr2lzaIYUSV2X31qq2SM-/view" },
-  { year:2024, fase:1, nivel:3, prova:"https://drive.google.com/file/d/1JjCcVmGeGe1x5H1E3XD3oFcXiKRST3q4/view", sol:"https://drive.google.com/file/d/1UUPn2tt4tirl7VgYpGrksLJkj7kU4f8c/view" },
-
-  { year:2025, fase:1, nivel:1, prova:"https://drive.google.com/file/d/10amPdrx4OVcfmGoQwQ0RHxvj5J_RN9ui/view", sol:"https://drive.google.com/file/d/1mZznC5F4aMvFzTvKHh1mX2ehhhyni6HX/view" },
-  { year:2025, fase:1, nivel:2, prova:"https://drive.google.com/file/d/1zenCLUanY6pcA2vKAv0suvmdn2-NXiLx/view", sol:"https://drive.google.com/file/d/1D_ovtTXPBgjcSm-FjDsslkwnZ0uXsL9n/view" },
-  { year:2025, fase:1, nivel:3, prova:"https://drive.google.com/file/d/1-WrP8GCUYUtEbNXySex4bByT5axmG6uD/view", sol:"https://drive.google.com/file/d/1tgnpxM1zaUwGmfHGZc03b52-j4gqxBWL/view" },
+  {year:2021,fase:2,nivel:1,prova:"https://drive.google.com/file/d/1lHgErZPzzjSzYTiD212v1W3vZe-lptQ7/view",sol:"https://drive.google.com/file/d/1djKMDuDN2IL0CrXjJtZNvLrMyYiqS5LJ/view"},
+  {year:2021,fase:2,nivel:2,prova:"https://drive.google.com/file/d/16PzjjRpXTNydoBOj_DVnSMxHKDDWVhBr/view",sol:"https://drive.google.com/file/d/1sJbNTU53NVEedIhqWsVpa6PViQ3GYKor/view"},
+  {year:2021,fase:2,nivel:3,prova:"https://drive.google.com/file/d/13btz02PzpMuoszYnZ-vvXlzFaK5SpZqk/view",sol:"https://drive.google.com/file/d/1PkhTonb5N3cdTcOI2o0g-vW7xk4CpJKp/view"},
+  {year:2022,fase:2,nivel:1,prova:"https://drive.google.com/file/d/1qtJh6kcxjutTwM9NCqxnRfipeNlEWL4V/view",sol:"https://drive.google.com/file/d/1DWsI1oSF450IvM-QZ0pNNYpohR-3WclI/view"},
+  {year:2022,fase:2,nivel:2,prova:"https://drive.google.com/file/d/14cX3bxHSCwAZzmpmiYU4e2lhcMjZTGUO/view",sol:"https://drive.google.com/file/d/12veC4OHVch2RMgiNe13wKHNGAQBR8B0Z/view"},
+  {year:2022,fase:2,nivel:3,prova:"https://drive.google.com/file/d/1qJse43cBFnvE_FHDF2qk8wPLeiDcnCF9/view",sol:"https://drive.google.com/file/d/19dbDWsw456MWk-z8YE2s-EJc_k4IncQy/view"},
+  {year:2023,fase:2,nivel:1,prova:"https://drive.google.com/file/d/1TCtUWruWWr6UMvWlGXZJchKPK25ufWYX/view",sol:"https://drive.google.com/file/d/1XzLbFPwYid7vlL1n3fV3qSFttZ9j_6Og/view"},
+  {year:2023,fase:2,nivel:2,prova:"https://drive.google.com/file/d/1yYojVG1kRvVq3jofiMfSh9haMqXAotJJ/view",sol:"https://drive.google.com/file/d/1mz2C09Ikpz5TZ9cjkzNlM_h8mHy-F90Z/view"},
+  {year:2023,fase:2,nivel:3,prova:"https://drive.google.com/file/d/1r08i1KPJQsMcuVllgSpOPm5Hd23G13xH/view",sol:"https://drive.google.com/file/d/1FFNimpSo0rPrkupU4cTGDyjmhpTni57R/view"},
+  {year:2024,fase:2,nivel:1,prova:"https://drive.google.com/file/d/1AtEuTwqIQUyxqKnj8rznB-l7yV7U5Zx3/view",sol:"https://drive.google.com/file/d/1qNpWGJINbK3FKtjYvgcEy8YuLSFQMiWX/view"},
+  {year:2024,fase:2,nivel:2,prova:"https://drive.google.com/file/d/15cWqUjTams81jua8Uu0_28jJwbeoNolg/view",sol:"https://drive.google.com/file/d/1FVzJdz7HRam_Sv_Cx92aXeEk4I7SpazT/view"},
+  {year:2024,fase:2,nivel:3,prova:"https://drive.google.com/file/d/1Ol0N3LOBlZu3wnUbKMHJovuooVhlBsg0/view",sol:"https://drive.google.com/file/d/1qOhNYAZsrXLP2sGQbXnfMAMISQehL7Om/view"},
+  {year:2025,fase:2,nivel:1,prova:"https://drive.google.com/file/d/1zgEC42MpOvoNDaY2bK-_GSOPZ2lT18Mu/view",sol:"https://drive.google.com/file/d/1ft0qZVIc1BQD3J9m2d1BZiY4looLxQt7/view"},
+  {year:2025,fase:2,nivel:2,prova:"https://drive.google.com/file/d/1gMSvaFnFftBPRR5bmRKeXo1ZOfjmsHvO/view",sol:"https://drive.google.com/file/d/1SK4f8X5VdzROj8clhzXhSeE63OGNEX3c/view"},
+  {year:2025,fase:2,nivel:3,prova:"https://drive.google.com/file/d/1h70Hw1tE_pKUYMHyNiWsvTn1SaoH-Qcg/view",sol:"https://drive.google.com/file/d/1WCp5pEm9BKpR4E4EeV4o_aLhq6wrROnH/view"},
+  // 1ª fase (treino extra)
+  {year:2022,fase:1,nivel:1,prova:"https://drive.google.com/file/d/1JguYNwwXsohIb8mfIiZwP6ZHB2pN7A_J/view",sol:"https://drive.google.com/file/d/1LTqK7WuEuwUUGL2re9lLUsfVOIH3hR7s/view"},
+  {year:2022,fase:1,nivel:2,prova:"https://drive.google.com/file/d/1c42JXFwxQaxg_UDSDGd0Ot56Ues7hIqh/view",sol:"https://drive.google.com/file/d/1nLw_ak5QO8c5qKCGiEK7El-s1BBm6e1w/view"},
+  {year:2022,fase:1,nivel:3,prova:"https://drive.google.com/file/d/1qf2EYY7W6oDsVSM1JhMj_KMNxVl0mLIl/view",sol:"https://drive.google.com/file/d/1_UjTOp8KgEGOdSOwsqRM64wjSjTi59Q3/view"},
+  {year:2023,fase:1,nivel:1,prova:"https://drive.google.com/file/d/1FmsUWfm05YtfrWLZIn0edsAArpXonxF0/view",sol:"https://drive.google.com/file/d/10UtBGT0gMBepL8rpZIO62175tuzjguEh/view"},
+  {year:2023,fase:1,nivel:2,prova:"https://drive.google.com/file/d/1jR7LoupLvuEvZYdclIGGfyi9dc9ryIvV/view",sol:"https://drive.google.com/file/d/1OvkQTJOquHW-GosgbO7oCZoEDN6zm3NS/view"},
+  {year:2023,fase:1,nivel:3,prova:"https://drive.google.com/file/d/1cdwyAg-QTqrdClnqFB1EFXk3oBiY3mC6/view",sol:"https://drive.google.com/file/d/1HTYia6jGBO7IMvq-lpeovkEdDwahl43u/view"},
+  {year:2024,fase:1,nivel:1,prova:"https://drive.google.com/file/d/1z_MitHVqapoI4mPcW14-8Teo8QvLdFhg/view",sol:"https://drive.google.com/file/d/10TMXuObE2y0mJ9LEQvQh-Qu3QSVkupbg/view"},
+  {year:2024,fase:1,nivel:2,prova:"https://drive.google.com/file/d/1c6jxvTI9ZMvhws13XDbC6PSWR644u0be/view",sol:"https://drive.google.com/file/d/1O-XDh4-Q2kjmr2lzaIYUSV2X31qq2SM-/view"},
+  {year:2024,fase:1,nivel:3,prova:"https://drive.google.com/file/d/1JjCcVmGeGe1x5H1E3XD3oFcXiKRST3q4/view",sol:"https://drive.google.com/file/d/1UUPn2tt4tirl7VgYpGrksLJkj7kU4f8c/view"},
+  {year:2025,fase:1,nivel:1,prova:"https://drive.google.com/file/d/10amPdrx4OVcfmGoQwQ0RHxvj5J_RN9ui/view",sol:"https://drive.google.com/file/d/1mZznC5F4aMvFzTvKHh1mX2ehhhyni6HX/view"},
+  {year:2025,fase:1,nivel:2,prova:"https://drive.google.com/file/d/1zenCLUanY6pcA2vKAv0suvmdn2-NXiLx/view",sol:"https://drive.google.com/file/d/1D_ovtTXPBgjcSm-FjDsslkwnZ0uXsL9n/view"},
+  {year:2025,fase:1,nivel:3,prova:"https://drive.google.com/file/d/1-WrP8GCUYUtEbNXySex4bByT5axmG6uD/view",sol:"https://drive.google.com/file/d/1tgnpxM1zaUwGmfHGZc03b52-j4gqxBWL/view"},
 ];
+
+// Questões 2ª fase classificadas: nível -> ano -> [ [q, códigoTópico, dificuldade, subtópico, técnica, resumo] ]
+const QDATA = {
+ 1:{
+  2021:[[1,"TN","Fácil","decomposição em múltiplos","escrever um total como soma de múltiplos de 5, 7 e 11","Pinos de boliche de cores diferentes valem pontos distintos; achar os valores e somar 42."],
+       [2,"SP","Médio","padrão periódico","bloco que se repete a cada 5 posições","Fila com 3 mulheres e 2 homens a cada 5 pessoas; deduzir o sexo de posições dadas."],
+       [3,"GE","Médio","decomposição de quadrado em quadrados","contagem por áreas e encaixe de peças","Montar um quadrado grande com quadrados menores usando o mínimo de peças."],
+       [4,"TN","Difícil","divisibilidade e frações irredutíveis","contagem por divisor com múltiplos e coprimos","Divisões a/b com algarismos distintos de 1 a 9; contar resultados inteiros e distintos."],
+       [5,"CC","Médio","princípio multiplicativo com casos","separar por cor do hexágono e multiplicar possibilidades","Pintar hexágonos e trapézios sem repetir cor em regiões vizinhas."],
+       [6,"CC","Difícil","permutações de algarismos em datas","análise de casos e permutações de dígitos distintos","Datas 'fantásticas' em que dia, mês e ano têm algarismos todos distintos."]],
+  2022:[[1,"AL","Fácil","sistema por somas de linhas","usar a soma total 1+2+3+4+5","As letras de OBMEP são 1 a 5; achar os valores pelas somas das linhas."],
+       [2,"TN","Médio","divisão com quociente e resto","divisão euclidiana para localizar uma marcação","Régua com marcações grandes/médias/pequenas; distâncias e posição de marcações."],
+       [3,"GE","Médio","soma de distâncias num segmento","representar casas na reta e minimizar","Ponto de encontro que minimiza a soma das distâncias entre casas de uma rua."],
+       [4,"GE","Médio","área de triângulos e quadrados","áreas de triângulos retângulos e do buraco central","Quatro triângulos iguais formam um quadrado com buraco central; áreas e lado."],
+       [5,"AL","Difícil","somas de sub-quadrados","combinar as somas para isolar o valor central","Números 1 a 9 num 3×3; achar a casa central a partir de somas de quadrados."],
+       [6,"LO","Difícil","coloração e ciclos de movimento","sequência cíclica de cores e argumento de impossibilidade","Abelha se move entre casas coloridas por regras fixas; posições após vários passos."]],
+  2023:[[1,"TN","Fácil","múltiplos e restos","vagões brancos = múltiplos de 3 mais 1","Trem com padrão de cores e bandeirinhas; cor de um vagão e contagem."],
+       [2,"GE","Médio","perímetro e paridade","lados compartilhados reduzem o perímetro","Pintar hexágonos numa malha; maior perímetro e por que ele é sempre par."],
+       [3,"TN","Médio","sequências com divisibilidade","vizinhança de múltiplos para maximizar","Sequências de cartões com relação de vizinhança; achar a maior possível."],
+       [4,"TN","Médio","múltiplos de 111 e algarismos","fatoração por 111 e análise do vai-um","Somar aaa+bbb+ccc; estudar os resultados possíveis."],
+       [5,"CC","Difícil","princípio multiplicativo (potências de 2)","escolhas binárias e contagem por complemento","Formiga vai de A a B fazendo escolhas; caminhos totais e os que passam por C."],
+       [6,"LO","Difícil","invariante de paridade","variação ±2 ou 0 do nº de bolinhas","Bolinhas em setores movidas por regras; provar configurações inatingíveis."]],
+  2024:[[1,"LO","Fácil","verdade e mentira","deduzir respostas conforme mentir/dizer a verdade","Marco responde sempre mentindo ou sempre falando a verdade; deduzir o planeta."],
+       [2,"LO","Médio","invariante de paridade","variação +2/+4 do total e paridade","Ana e Pedro cortam papéis e devolvem à cesta; quantidades possíveis."],
+       [3,"GE","Médio","decomposição e área","malha quadriculada e soma de áreas","Áreas de regiões coloridas a partir de um quadrado central."],
+       [4,"TN","Médio","divisibilidade e vizinhança","primos precisam de múltiplos vizinhos","Círculos preenchidos com vizinhos que são múltiplos; quando é possível."],
+       [5,"GE","Difícil","geometria espacial (dados)","faces coladas e soma 7 em opostas","Dados colados formando um sólido; adesivos e menor soma coberta."],
+       [6,"CC","Difícil","princípio multiplicativo","preenchimento único 4×3×2×1","Tabelas equilibradas de 0s e 1s pelas somas; quantas existem."]],
+  2025:[[1,"LO","Médio","análise de casos em subtrações","restringir números e testar subtrações","Preencher círculos de modo que as subtrações sejam válidas; caso impossível."],
+       [2,"AL","Médio","frações de população e equações","inclusão-exclusão e equação do total","Frações de atletas em bicicleta/esteira; achar o total de atletas."],
+       [3,"LO","Fácil","dedução lógica com tabela","eliminação por linha e coluna","Três meninas com formas e cores distintas; deduzir a figura de cada uma."],
+       [4,"AL","Médio","diferenças em tabela de somas","diferenças constantes e soma tripla","Tabuleiro preenchido por somas externas; achar casas e somas."],
+       [5,"GE","Médio","área e ladrilhamento (triângulos equiláteros)","decompor em triângulos e cobrir com losangos","Paralelogramos e triângulos equiláteros; áreas e cobertura de um tabuleiro."],
+       [6,"TN","Difícil","mdc e divisibilidade","casas em função de y e mdc(21,35)=7","Grade que cresce 20 ao descer e cai 1 à esquerda; divisores comuns."]],
+ },
+ 2:{
+  2021:[[1,"AL","Médio","médias e preenchimento de tabela","incógnita e equação linear","Tabela em que cada casa é a média das vizinhas; achar a soma das nove casas."],
+       [2,"TN","Médio","divisibilidade e frações irredutíveis","casos com múltiplos e coprimos","Divisões a/b com dígitos distintos; inteiros, maiores que 0,5 e distintos."],
+       [3,"SP","Médio","somas de números formados por noves","999…9 = 10ⁿ − 1","Analisar o método de somar 9+99+999+… e contar os zeros do resultado."],
+       [4,"CC","Fácil","princípio multiplicativo e casos","separar por cor do hexágono","Pintar hexágonos e trapézios com restrições de cor entre vizinhos."],
+       [5,"GE","Difícil","áreas de triângulos e razões","mesma base/altura e razão de áreas","Áreas de triângulos dentro de um hexágono; razão sombreada/não sombreada."],
+       [6,"CC","Difícil","trajetos com paridade","multiplicativo e coloração bipartida","Passeios de Kiko entre pedras, usando a alternância (paridade)."]],
+  2022:[[1,"CC","Fácil","composições ordenadas de um total","listar as decomposições ordenadas","Pescaria com valores 1, 2, 3; ordens que dão certos totais e prêmio mais comum."],
+       [2,"LO","Médio","jogadas com casas especiais","análise por casos e limitantes de pontos","Tabuleiro com casas que avançam/voltam; chegar à casa 25 em certas jogadas."],
+       [3,"GE","Fácil","áreas e teorema de Pitágoras","áreas de triângulos retângulos e do quadrado","Quatro triângulos formam um quadrado com buraco central; áreas e lado."],
+       [4,"TN","Médio","restos na divisão por 3","invariância do resto mod 3 e soma de algarismos","Teclas [S] e [A] alteram um número; decidir transformações possíveis."],
+       [5,"AL","Difícil","somas em 3×3 e equações","contar aparições das casas e eliminar variável","Relacionar somas de subquadrados de um 3×3 para achar o número central."],
+       [6,"LO","Difícil","raciocínio sobre conexões (grafos)","análise por casos e contradição","Duas companhias dividem voos entre capitais; provar trechos da TRACE."]],
+  2023:[[1,"CC","Médio","vizinhança por múltiplos","construir sequências e analisar vizinhos","Sequências de cartões com relação de múltiplo; achar a maior possível."],
+       [2,"TN","Médio","múltiplos de 111 e algarismos","fatoração por 111 e vai-um","aaa+bbb+ccc são múltiplos de 111; decomposições que dão 2109."],
+       [3,"GE","Difícil","áreas e congruência de triângulos","triângulos congruentes, pontos médios, diagonais","Dois tapetes sobrepostos; área não coberta igual à da sobreposição."],
+       [4,"CC","Médio","contagem com simetrias","classificar a menos de giro e reflexão","Quantas pulseiras distintas com bolinhas pretas e brancas."],
+       [5,"LO","Difícil","coloração de inteiros com regras","encadear regras e provar por contradição","Colorir inteiros (n e n+5 mesma cor; regra de produtos); 2 e 3 iguais."],
+       [6,"CC","Difícil","casas dos pombos em tabuleiro","partição em subtabuleiros 2×2","Tabuleiro 6×6 com 5 peças; provar que sempre cabe mais uma."]],
+  2024:[[1,"TN","Fácil","paridade e invariantes","paridade do total (ímpar + par)","Cortar papéis aumentando a cesta em 4 ou 2; nunca chega a 2024."],
+       [2,"TN","Médio","operações inversas e mod 9","inverter 3x+1 / 3x+2 e classes mod 9","Pirâmide gerada por 3x+1/3x+2; achar o topo e contar bases válidas."],
+       [3,"GE","Fácil","áreas em malha quadriculada","contar quadradinhos e razão de áreas","Peças recortadas de um quadrado; área da peça e razão entre peças."],
+       [4,"TN","Difícil","múltiplos e primos em vizinhos","restrição de múltiplos e contagem","Círculos com vizinhos múltiplos; impossibilidade quando o maior é < 12."],
+       [5,"LO","Difícil","dados e otimização de somas","faces opostas somam 7 e casos","Somar faces visíveis de pilhas de dados; somas mínimas e topo."],
+       [6,"LO","Difícil","ordenação linha-coluna de tabela","posições possíveis após ordenar","Ordenar tabela por linhas e depois colunas; onde o 5 pode terminar."]],
+  2025:[[1,"LO","Fácil","dedução com formas e cores","eliminação por tabela de possibilidades","Deduzir a forma e a cor da figura de cada menina."],
+       [2,"TN","Médio","mdc e divisores comuns","posições e mdc(21,35)=7","Grade: descer soma 20, esquerda tira 1; achar um divisor comum."],
+       [3,"GE","Médio","perímetro e área de decomposições","montar equações de perímetro das peças","Quadrados recortados em retângulos e triângulos formam tiras; perímetros e áreas."],
+       [4,"TN","Médio","fatoração e produto de algarismos","fatorar dois algarismos como produto de dígitos","Números 'dourados' ABCD com A×D formando BC; achar o menor e casos."],
+       [5,"CC","Difícil","cobertura de tabuleiro com peças","argumento das casas marcadas (casas dos pombos)","Provar que é impossível colocar cinco peças no tabuleiro."],
+       [6,"LO","Difícil","indução e construção recursiva","reduzir 2k+2 → 2k e usar indução","Peças que pulam e se sobrepõem; par de peças (≥8) termina sem sozinhas."]],
+ },
+ 3:{
+  2021:[[1,"AL","Fácil","médias e preenchimento de tabelas","relações lineares e soma de equações","Cada casa é a média das vizinhas; calcular a soma das nove casas."],
+       [2,"CC","Médio","contagem por casos","princípio multiplicativo com divisão em casos","Pintar hexágonos e trapézios respeitando cores adjacentes."],
+       [3,"PE","Médio","probabilidade em quadriculado","condicional e contagem de permutações","Probabilidades de casas de um 3×3 serem pares/ímpares."],
+       [4,"GE","Difícil","espacial e funções por partes","volumes de prismas; função quadrática/linear","Volume de líquido numa lata inclinada como função da altura."],
+       [5,"GE","Difícil","circunferências tangentes e áreas","teorema das tangentes e decomposição de áreas","Relacionar perímetro e área de um triângulo com circunferências tangentes."],
+       [6,"LO","Difícil","invariantes e reversibilidade","operação reversível e absurdo/periodicidade","Moedas cara/coroa em círculo sob a ação de um ponteiro."]],
+  2022:[[1,"TN","Fácil","algarismos e subtração","análise dos algarismos com empréstimos","Máquina que subtrai o número decrescente do crescente (3 algarismos)."],
+       [2,"AL","Médio","somas em quadriculado 3×3","combinação linear das somas de quadrados","Determinar o número central pelas somas de quadrados destacados."],
+       [3,"GE","Difícil","quadrado com circunferências inscritas","Pitágoras e diagonais do quadrado","Medidas de um quadrado com circunferências tangentes de raios a e b."],
+       [4,"CC","Difícil","contagem com recorrência (zerímpares)","recorrência e paridade de zeros","Contar números 'zerímpares' com quantidade ímpar de zeros."],
+       [5,"PE","Difícil","retiradas sem reposição","permutações com repetição e casos favoráveis","Probabilidades de ordem de saída de bolas coloridas de uma urna."],
+       [6,"LO","Médio","grafos e raciocínio dedutivo","análise de casos sobre conexões","Deduzir quais voos entre capitais cada companhia faz."]],
+  2023:[[1,"LO","Médio","sequências com divisibilidade","construir sequências e analisar vizinhos","Montar as maiores sequências de cartões com relação de múltiplo."],
+       [2,"TN","Médio","coloração, múltiplos e quadrados","dedução com regras +5 e multiplicativa","Consequências das regras de pintura de inteiros."],
+       [3,"GE","Médio","geometria analítica e funções por partes","distâncias por Pitágoras e função quadrática","Quadrado da distância de um carro às bases de antenas."],
+       [4,"PE","Fácil","contagem de casos","casos favoráveis sobre possíveis","Probabilidades ligadas aos andares escolhidos num elevador."],
+       [5,"GE","Difícil","planificação de cilindro e semelhança","planificar a lateral e usar triângulos semelhantes","Área não coberta por um adesivo triangular numa lata cilíndrica."],
+       [6,"CC","Difícil","colorações com paridade","graus de liberdade por restrições de paridade","Colorações em que cada 3×3 tem número ímpar de casas pretas."]],
+  2024:[[1,"TN","Fácil","paridade e invariantes","invariante sob incrementos de 2 e 4","Papéis cortados na cesta; mostrar que nunca é 2024."],
+       [2,"GE","Difícil","octógono regular e áreas","decomposição e Pitágoras com √2","Áreas de um cartão e de regiões pintadas a partir de octógonos."],
+       [3,"GE","Médio","área como função (gráfico linear)","áreas de triângulos com base variável","Área varrida por um ponto que percorre os lados de um hexágono."],
+       [4,"LO","Médio","otimização e cobertura (câmeras)","limitantes por muros vigiáveis e exemplos","Nº mínimo/máximo de câmeras para vigiar os muros."],
+       [5,"LO","Difícil","dados e somas de faces opostas","opostas somam 7 e análise de casos","Somas de faces visíveis em pilhas de dados; topo possível."],
+       [6,"PE","Difícil","passeio aleatório e encontro","probabilidade de caminhos (½) e simetria","Probabilidade de duas formigas de velocidades diferentes se encontrarem."]],
+  2025:[[1,"TN","Fácil","divisibilidade e mdc","deslocamentos e mdc(21,35)=7","Explorar uma tabela numérica e o maior divisor comum de expressões."],
+       [2,"LO","Médio","cobertura de tabuleiro por peças","impossibilidade via casas marcadas","Analisar coberturas e mostrar que cinco peças são impossíveis."],
+       [3,"GE","Difícil","interseção de triângulos (gráfico)","áreas por altura e subtração de regiões","Área comum a dois triângulos equiláteros em função da distância; máximo."],
+       [4,"CC","Médio","combinações e casas dos pombos","C(5,2) e princípio das casas dos pombos","Boletins de respostas; provar coincidências de acertos."],
+       [5,"PE","Difícil","probabilidade por simetria","casos favoráveis e ordenações equiprováveis","Probabilidade de sortear cartões pretos após remover e pintar."],
+       [6,"LO","Difícil","dedução com soma e produto","respostas SIM/NÃO sobre divisores de 60","Deduzir os números sabendo que 60 é a soma ou o produto deles."]],
+ },
+};
 
 const EXTRAS = {
   "2025 · 1ª fase (versões 2–5) e Olimpíada Mirim": [
@@ -322,295 +438,267 @@ const EXTRAS = {
   ],
   "2022 · Olimpíada Mirim": [
     ["Mirim 1 · 2ª fase prova","https://drive.google.com/file/d/1n48zPM8O-0jq_vsyi-r_uWC6H6Rv13tF/view"],["Mirim 2 · 2ª fase prova","https://drive.google.com/file/d/1-iBjSrp_U5EoepgzgjX_h7fxtnwAb0_R/view"],
-    ["Mirim 1 · 2ª fase soluções","https://drive.google.com/file/d/105W-GcQFXJgsmnDFX7Ku5Wxw0mLQBIwd/view"],["Mirim 2 · 2ª fase soluções","https://drive.google.com/file/d/1w6wNNbHIPjkbCKSeYhiVKl4rDB4xb6Zz/view"],
   ],
   "2021 · Olimpíada Carioca e OBMEP Nível A": [
     ["Carioca · prova N1","https://drive.google.com/file/d/1ab0LO-UJWZL0oEYeCSCrIS3cQmtcHcLl/view"],["Carioca · prova N2","https://drive.google.com/file/d/1CwiZQUpJG3R1grAD-8KyDlBESUIuVWqk/view"],
     ["Carioca · prova N3","https://drive.google.com/file/d/1DNOr4nauxzIqxmp8PHVEWo-RFmaSbbm_/view"],["Carioca · prova N4","https://drive.google.com/file/d/1huawImkjJ1_5Cc_qJUFFv291K3E12N_v/view"],
-    ["Carioca · sol N1","https://drive.google.com/file/d/1ajH-yFGWQtsUbWxLHfvAsnRTHBrZgfuc/view"],["Carioca · sol N2","https://drive.google.com/file/d/1tW2PzJ5pQqUUSWiTJz8S0hyG8UQ17y0F/view"],
-    ["Carioca · sol N3","https://drive.google.com/file/d/1wUw8nvUmzJO4bUYwsoC-YT7iWxomoCSC/view"],["Carioca · sol N4","https://drive.google.com/file/d/10-0jLDZxrjCQtbN-I1pUK5muEDh3kDs7/view"],
     ["OBMEP Nível A · prova","https://drive.google.com/file/d/1GmV6Al8jEZPWpavh8vtztY5CI5caL3fz/view"],["OBMEP Nível A · soluções","https://drive.google.com/file/d/1_Q6FqdOzKVx0tYicM8BTjnpK7k2CqkUK/view"],
   ],
 };
 
-/* ------------------------------------------------------------------ */
-const $ = (s, r=document) => r.querySelector(s);
-const LV = { 1: "var(--n1)", 2: "var(--n2)", 3: "var(--n3)" };
-const examId = e => `${e.year}-f${e.fase}-n${e.nivel}`;
-
+/* ============================ ESTADO ============================ */
+const $ = (s,r=document)=>r.querySelector(s);
 const store = {
-  get(k, d){ try { return JSON.parse(localStorage.getItem("obmep."+k)) ?? d; } catch { return d; } },
-  set(k, v){ localStorage.setItem("obmep."+k, JSON.stringify(v)); },
+  get(k,d){ try{ return JSON.parse(localStorage.getItem("obmep2."+k)) ?? d; }catch{ return d; } },
+  set(k,v){ localStorage.setItem("obmep2."+k, JSON.stringify(v)); },
 };
-
 let state = {
-  view: store.get("view", "ano"),
-  nivel: store.get("fNivel", "all"),
-  fase: store.get("fFase", "2"),
-  planNivel: store.get("planNivel", "1"),
-  progress: store.get("progress", {}),   // examId -> {p:bool, s:bool}
-  plan: store.get("plan", {}),            // taskId -> bool
+  view: store.get("view","topicos"),
+  nivel: store.get("fNivel","all"),
+  fase: store.get("fFase","2"),
+  focus: store.get("focus","1"),        // nível em foco (Tópicos / Plano)
+  qprog: store.get("qprog",{}),          // questões praticadas: "L-ano-q" -> bool
+  examProg: store.get("examProg",{}),    // provas: examId -> {p,s}
 };
+const YEARS = [2021,2022,2023,2024,2025];
+const DCLS = {"Fácil":"f","Médio":"m","Difícil":"d"};
+const examId = e => `${e.year}-f${e.fase}-n${e.nivel}`;
+const examOf = (lv,yr,fase=2) => EXAMS.find(e=>e.nivel===lv&&e.year===yr&&e.fase===fase);
+const qid = (lv,yr,q) => `${lv}-${yr}-${q}`;
 
-/* ---------- countdown ---------- */
-function initDate() {
-  const inp = $("#examDate");
-  let saved = store.get("examDate", null);
-  if (!saved) {
-    const d = new Date(); d.setDate(d.getDate() + 60);
-    saved = d.toISOString().slice(0,10);
-    store.set("examDate", saved);
-  }
-  inp.value = saved;
-  inp.addEventListener("change", () => { store.set("examDate", inp.value); renderCountdown(); });
-  renderCountdown();
+/* questões de um nível, achatadas com metadados */
+function questionsOf(lv){
+  const out=[];
+  YEARS.forEach(yr => (QDATA[lv]?.[yr]||[]).forEach(r =>
+    out.push({lv, yr, q:r[0], code:r[1], diff:r[2], sub:r[3], tech:r[4], sum:r[5]})));
+  return out;
 }
-function renderCountdown() {
-  const v = $("#examDate").value;
-  const el = $("#countdown");
-  if (!v) { el.textContent = "defina a data"; return; }
-  const today = new Date(); today.setHours(0,0,0,0);
-  const target = new Date(v + "T00:00:00");
-  const days = Math.round((target - today) / 86400000);
-  if (days < 0) el.textContent = "prova já realizada";
-  else if (days === 0) el.textContent = "é hoje! boa prova 🍀";
-  else el.textContent = `faltam ${days} dias · ~${Math.max(1,Math.ceil(days/7))} semanas`;
+function allQuestionsCount(){ let n=0; for(const lv of [1,2,3]) n+=questionsOf(lv).length; return n; }
+
+/* ============================ MÉTRICAS ============================ */
+function renderMetrics(){
+  const total = allQuestionsCount();
+  const done = Object.values(state.qprog).filter(Boolean).length;
+  const pct = Math.round(done/total*100);
+  $("#mDone").textContent = done; $("#mTot2").textContent = total; $("#mTotal").textContent = total;
+  $("#mPct").textContent = pct; $("#mBar").style.width = pct + "%";
 }
+function toggleQ(id,val){ if(val) state.qprog[id]=true; else delete state.qprog[id]; store.set("qprog",state.qprog); renderMetrics(); }
 
-/* ---------- progress helpers ---------- */
-function prog(id){ return state.progress[id] || {p:false, s:false}; }
-function setProg(id, key, val){
-  const cur = prog(id); cur[key] = val; state.progress[id] = cur; store.set("progress", state.progress);
-  renderMetrics();
+/* ============================ COUNTDOWN ============================ */
+function initDate(){
+  const inp=$("#examDate"); let saved=store.get("examDate",null);
+  if(!saved){ const d=new Date(); d.setDate(d.getDate()+60); saved=d.toISOString().slice(0,10); store.set("examDate",saved); }
+  inp.value=saved; inp.addEventListener("change",()=>{store.set("examDate",inp.value);renderCountdown();}); renderCountdown();
 }
-function isDone(id){ const p = prog(id); return p.p && p.s; }
-
-function secondPhaseList(){ return EXAMS.filter(e => e.fase === 2); }
-
-function renderMetrics() {
-  const sp = secondPhaseList();
-  const done = sp.filter(e => isDone(examId(e))).length;
-  const pct = Math.round(done / sp.length * 100);
-  $("#mDone").textContent = done;
-  $("#mPct").textContent = pct;
-  $("#mBar").style.width = pct + "%";
-  // refresh done styling on visible cards
-  document.querySelectorAll(".exam").forEach(card => {
-    const id = card.dataset.id;
-    card.classList.toggle("done", isDone(id));
-  });
+function renderCountdown(){
+  const v=$("#examDate").value, el=$("#countdown");
+  if(!v){ el.textContent="defina a data"; return; }
+  const t=new Date(); t.setHours(0,0,0,0); const target=new Date(v+"T00:00:00");
+  const days=Math.round((target-t)/86400000);
+  el.textContent = days<0 ? "prova já realizada" : days===0 ? "é hoje! boa prova 🍀"
+    : `faltam ${days} dias · ~${Math.max(1,Math.ceil(days/7))} semanas`;
 }
 
-/* ---------- exam card ---------- */
-function examCard(e) {
-  const id = examId(e);
-  const p = prog(id);
-  const faseTxt = e.fase === 2 ? "2ª fase" : "1ª fase";
-  const solLabel = e.fase === 2 ? "Soluções" : "Soluções";
-  return `<article class="exam ${isDone(id)?'done':''}" data-id="${id}" style="--lv:${LV[e.nivel]}">
+/* ============================ EXAM CARDS ============================ */
+function examCard(e){
+  const id=examId(e), p=state.examProg[id]||{p:false,s:false}, done=p.p&&p.s;
+  const faseTxt=e.fase===2?"2ª fase":"1ª fase";
+  return `<article class="exam ${done?'done':''}" data-exam="${id}" style="--lv:${LV[e.nivel]}">
     <span class="done-flag">✓ concluída</span>
-    <div class="row1">
-      <span class="pill">Nível ${e.nivel}</span>
-      <span class="pill year">${e.year}</span>
-      <span class="pill fase">${faseTxt}</span>
-    </div>
-    <div>
-      <h3>${NIVEIS[e.nivel].nome} — ${faseTxt} ${e.year}</h3>
-      <div class="ed">${EDITIONS[e.year]} OBMEP · ${NIVEIS[e.nivel].desc}</div>
-    </div>
+    <div class="row1"><span class="pill">Nível ${e.nivel}</span><span class="pill year">${e.year}</span><span class="pill fase">${faseTxt}</span></div>
+    <div><h3>${NIVEIS[e.nivel].nome} — ${faseTxt} ${e.year}</h3><div class="ed">${EDITIONS[e.year]} OBMEP · ${NIVEIS[e.nivel].desc}</div></div>
     <div class="acts">
       <a class="btn prova" href="${e.prova}" target="_blank" rel="noopener">Abrir prova ↗</a>
-      <a class="btn ${e.sol?'':'disabled'}" href="${e.sol||'#'}" target="_blank" rel="noopener">${solLabel} ↗</a>
+      <a class="btn ${e.sol?'':'disabled'}" href="${e.sol||'#'}" target="_blank" rel="noopener">Soluções ↗</a>
     </div>
     <div class="checks">
-      <label><input type="checkbox" data-id="${id}" data-key="p" ${p.p?'checked':''}> Fiz a prova</label>
-      <label><input type="checkbox" data-id="${id}" data-key="s" ${p.s?'checked':''}> Revisei soluções</label>
-    </div>
-  </article>`;
+      <label><input type="checkbox" data-exam="${id}" data-key="p" ${p.p?'checked':''}> Fiz a prova</label>
+      <label><input type="checkbox" data-exam="${id}" data-key="s" ${p.s?'checked':''}> Revisei soluções</label>
+    </div></article>`;
 }
+function setExam(id,key,val){ const c=state.examProg[id]||{p:false,s:false}; c[key]=val; state.examProg[id]=c; store.set("examProg",state.examProg);
+  const card=document.querySelector(`.exam[data-exam="${id}"]`); if(card) card.classList.toggle("done", c.p&&c.s); }
+function filteredExams(){ return EXAMS.filter(e=>(state.nivel==="all"||String(e.nivel)===state.nivel)&&(state.fase==="all"||String(e.fase)===state.fase)); }
+function viewAno(){
+  const list=filteredExams(); const years=[...new Set(list.map(e=>e.year))].sort((a,b)=>b-a);
+  return years.map(y=>`<div class="group-title"><span>${EDITIONS[y]} OBMEP</span><b>${y}</b></div><div class="grid">${
+    list.filter(e=>e.year===y).sort((a,b)=>a.fase-b.fase||a.nivel-b.nivel).map(examCard).join("")}</div>`).join("")||emptyMsg();
+}
+function viewNivel(){
+  const list=filteredExams();
+  return [1,2,3].filter(n=>state.nivel==="all"||state.nivel===String(n)).map(n=>{
+    const cards=list.filter(e=>e.nivel===n).sort((a,b)=>b.year-a.year||a.fase-b.fase).map(examCard).join("");
+    return cards?`<div class="group-title"><span>${NIVEIS[n].desc}</span><b>${NIVEIS[n].nome}</b></div><div class="grid">${cards}</div>`:"";
+  }).join("")||emptyMsg();
+}
+const emptyMsg=()=>`<p style="color:var(--muted);padding:20px 0">Nenhuma prova com esses filtros.</p>`;
 
-function filtered() {
-  return EXAMS.filter(e => {
-    if (state.nivel !== "all" && String(e.nivel) !== state.nivel) return false;
-    if (state.fase !== "all" && String(e.fase) !== state.fase) return false;
-    return true;
-  });
+/* ============================ TÓPICOS (drill-down) ============================ */
+function levelBar(extra=""){
+  return `<div class="levelbar"><span class="flabel">Nível</span>
+    ${[1,2,3].map(n=>`<button class="chip" data-focus="${n}" aria-pressed="${state.focus===String(n)}">${NIVEIS[n].nome}</button>`).join("")}
+    ${extra}</div>`;
 }
-
-/* ---------- views ---------- */
-function viewAno() {
-  const list = filtered();
-  const years = [...new Set(list.map(e => e.year))].sort((a,b)=>b-a);
-  return years.map(y => {
-    const cards = list.filter(e => e.year === y)
-      .sort((a,b)=> a.fase-b.fase || a.nivel-b.nivel).map(examCard).join("");
-    return `<div class="group-title"><span>${EDITIONS[y]} OBMEP</span><b>${y}</b></div><div class="grid">${cards}</div>`;
-  }).join("") || empty();
-}
-function viewNivel() {
-  const list = filtered();
-  return [1,2,3].filter(n => state.nivel==="all" || state.nivel===String(n)).map(n => {
-    const cards = list.filter(e => e.nivel === n)
-      .sort((a,b)=> b.year-a.year || a.fase-b.fase).map(examCard).join("");
-    if (!cards) return "";
-    return `<div class="group-title"><span>${NIVEIS[n].desc}</span><b>${NIVEIS[n].nome}</b></div><div class="grid">${cards}</div>`;
-  }).join("") || empty();
-}
-function empty(){ return `<p style="color:var(--muted);padding:20px 0">Nenhuma prova com esses filtros.</p>`; }
-
-/* ---------- study plan (8 semanas) ---------- */
-function planWeeks(n) {
-  const sp = e => `<a href="${e.prova}" target="_blank" rel="noopener">prova ${e.year}</a>`;
-  const so = e => `<a href="${e.sol}" target="_blank" rel="noopener">soluções ${e.year}</a>`;
-  const ex = y => EXAMS.find(e => e.fase===2 && e.nivel===n && e.year===y);
-  const [p21,p22,p23,p24,p25] = [2021,2022,2023,2024,2025].map(ex);
-  return [
-    { tag:"Semana 1", focus:"Diagnóstico — descubra seu ponto de partida", tasks:[
-      [`Faça a ${sp(p21)} inteira, sem consultar nada, cronometrando.`],
-      [`Corrija com as ${so(p21)} e anote os temas em que travou.`],
-    ]},
-    { tag:"Semana 2", focus:"Prova 2022 + estudo dirigido", tasks:[
-      [`Resolva a ${sp(p22)} com tempo livre.`],
-      [`Estude cada questão pelas ${so(p22)}, reescrevendo as soluções com suas palavras.`],
-    ]},
-    { tag:"Semana 3", focus:"Prova 2023 + aprofundar temas fracos", tasks:[
-      [`Resolva a ${sp(p23)}.`],
-      [`Revise pelas ${so(p23)} e liste 3 técnicas novas que aprendeu.`],
-    ]},
-    { tag:"Semana 4", focus:"Prova 2024", tasks:[
-      [`Resolva a ${sp(p24)}.`],
-      [`Confira com as ${so(p24)}; refaça sozinho as que errou.`],
-    ]},
-    { tag:"Semana 5", focus:"Prova 2025 (a mais recente)", tasks:[
-      [`Resolva a ${sp(p25)}.`],
-      [`Estude as ${so(p25)} com atenção ao formato atual da banca.`],
-    ]},
-    { tag:"Semana 6", focus:"Refazer os erros — onde o ganho é maior", tasks:[
-      [`Junte todas as questões que errou (2021–2025) e refaça-as do zero.`],
-      [`Para cada uma, escreva por que errou: conceito, conta ou interpretação?`],
-    ]},
-    { tag:"Semana 7", focus:"Simulado em condição de prova", tasks:[
-      [`Refaça a ${sp(p24)} e a ${sp(p25)} cronometradas, sem pausas.`],
-      [`Corrija e compare seu desempenho com a Semana 1.`],
-    ]},
-    { tag:"Semana 8", focus:"Revisão final e confiança", tasks:[
-      [`Releia suas anotações de técnicas recorrentes (contagem, divisibilidade, geometria, lógica).`],
-      [`Revise as soluções das questões mais difíceis; descanse na véspera.`],
-    ]},
-  ];
-}
-function viewPlano() {
-  const n = Number(state.planNivel);
-  const weeks = planWeeks(n);
-  const cards = weeks.map((w, wi) => {
-    const items = w.tasks.map((t, ti) => {
-      const tid = `n${n}-w${wi}-t${ti}`;
-      const done = !!state.plan[tid];
-      return `<li class="${done?'done':''}"><input type="checkbox" data-plan="${tid}" ${done?'checked':''}><span>${t[0]}</span></li>`;
-    }).join("");
-    return `<div class="week"><h4><span class="wtag">${w.tag}</span></h4><p class="focus">${w.focus}</p><ul>${items}</ul></div>`;
-  }).join("");
-  return `<div class="planbar">
-      <span class="flabel">Plano para o</span>
-      <div class="fgroup">
-        <button class="chip" data-plannivel="1" aria-pressed="${state.planNivel==='1'}">Nível 1</button>
-        <button class="chip" data-plannivel="2" aria-pressed="${state.planNivel==='2'}">Nível 2</button>
-        <button class="chip" data-plannivel="3" aria-pressed="${state.planNivel==='3'}">Nível 3</button>
+function qRow(q){
+  const id=qid(q.lv,q.yr,q.q), done=!!state.qprog[id], ex=examOf(q.lv,q.yr);
+  return `<div class="qrow ${done?'done':''}">
+    <input type="checkbox" data-q="${id}" ${done?'checked':''}>
+    <span class="qref">${q.yr} · Q${q.q}</span>
+    <div class="qmain">
+      <div class="qsub">${q.sub}</div>
+      <div class="qsum">${q.sum}</div>
+      <div class="qmeta">
+        <span class="dpill ${DCLS[q.diff]}">${q.diff}</span>
+        <span class="qtech">${q.tech}</span>
+        <span class="qlinks"><a href="${ex.prova}" target="_blank" rel="noopener">prova ↗</a><a href="${ex.sol}" target="_blank" rel="noopener">soluções ↗</a></span>
       </div>
-      <span style="color:var(--faint);font-size:13px">8 semanas ≈ 2 meses · uma prova por semana + revisão</span>
-    </div>
-    <div class="weeks">${cards}</div>`;
+    </div></div>`;
+}
+function viewTopicos(){
+  const lv=Number(state.focus), qs=questionsOf(lv);
+  const codes=Object.keys(TOPICS).filter(c=>qs.some(q=>q.code===c)).sort((a,b)=>TOPICS[a].ord-TOPICS[b].ord);
+  const cards=codes.map(code=>{
+    const t=TOPICS[code], tq=qs.filter(q=>q.code===code).sort((a,b)=>a.yr-b.yr||a.q-b.q);
+    const nf=tq.filter(q=>q.diff==="Fácil").length, nm=tq.filter(q=>q.diff==="Médio").length, nd=tq.filter(q=>q.diff==="Difícil").length;
+    const dist=[nf&&`<span class="dtag f">${nf} fácil</span>`,nm&&`<span class="dtag m">${nm} médio</span>`,nd&&`<span class="dtag d">${nd} difícil</span>`].filter(Boolean).join("");
+    return `<div class="topcard" style="--tc:${t.cor}">
+      <div class="thead">
+        <h3>${t.nome}</h3>
+        <div class="tcount">${tq.length} questões · ${NIVEIS[lv].nome} · 2ª fase</div>
+        <div class="tdist">${dist}</div>
+        <div class="tdica">${t.dica}</div>
+      </div>
+      <button class="zoom" data-zoom><span class="z">▸</span> Ver as ${tq.length} questões deste tema</button>
+      <div class="qlist">${tq.map(qRow).join("")}</div>
+    </div>`;
+  }).join("");
+  return levelBar(`<span class="hint">clique em “Ver questões” para dar zoom no tema →</span>`)
+    + `<div class="topgrid">${cards}</div>`;
 }
 
-/* ---------- progresso ---------- */
-function viewProgresso() {
-  const sp = secondPhaseList();
-  const done = sp.filter(e => isDone(examId(e)));
-  const byLevel = [1,2,3].map(n => {
-    const l = sp.filter(e => e.nivel===n);
-    const d = l.filter(e => isDone(examId(e))).length;
-    return `<div class="prog-card"><div class="t">${NIVEIS[n].nome}</div><div class="n" style="color:${LV[n]}">${d}/${l.length}</div></div>`;
-  }).join("");
-  const pending = sp.filter(e => !isDone(examId(e)))
-    .sort((a,b)=> a.nivel-b.nivel || b.year-a.year)
-    .map(e => `<li>${NIVEIS[e.nivel].nome} · ${e.year} — <a href="${e.prova}" target="_blank" rel="noopener">prova</a> · <a href="${e.sol}" target="_blank" rel="noopener">soluções</a></li>`).join("");
+/* ============================ PLANO (8 semanas temáticas) ============================ */
+function planTask(id,label){
+  const done=!!state.qprog[id];
+  return `<li class="${done?'done':''}"><input type="checkbox" data-q="${id}"><span class="lbl">${label}</span></li>`;
+}
+function planFreeTask(label){ return `<li><span class="lbl">${label}</span></li>`; }
+function viewPlano(){
+  const lv=Number(state.focus), qs=questionsOf(lv);
+  const codes=Object.keys(TOPICS).filter(c=>qs.some(q=>q.code===c)).sort((a,b)=>TOPICS[a].ord-TOPICS[b].ord);
+  // até 6 semanas temáticas; se houver mais de 6 temas, os excedentes entram na última
+  const themeCodes = codes.slice(0,6);
+  const overflow = codes.slice(6);
+  const weeks=[];
+  themeCodes.forEach((code,i)=>{
+    const t=TOPICS[code];
+    let tq=qs.filter(q=>q.code===code);
+    if(i===themeCodes.length-1 && overflow.length) overflow.forEach(oc=>{ tq=tq.concat(qs.filter(q=>q.code===oc)); });
+    tq.sort((a,b)=>a.yr-b.yr||a.q-b.q);
+    const items = [`<li><span class="lbl"><b>Estude as técnicas do tema:</b> ${t.dica}</span></li>`]
+      .concat(tq.map(q=>{
+        const ex=examOf(q.lv,q.yr);
+        return planTask(qid(q.lv,q.yr,q.q),
+          `<span class="qtag">${q.yr}·Q${q.q}</span> ${q.sub} <span class="dpill ${DCLS[q.diff]}">${q.diff}</span> — <a href="${ex.prova}" target="_blank" rel="noopener">prova</a> · <a href="${ex.sol}" target="_blank" rel="noopener">sol.</a>`);
+      }));
+    weeks.push({tag:`Semana ${i+1}`, title:t.nome, color:t.cor, focus:`Foco: ${t.nome}. Resolva as questões abaixo e confira pelas soluções.`, items});
+  });
+  // Semana 7 — Simulado
+  const e24=examOf(lv,2024), e25=examOf(lv,2025);
+  weeks.push({tag:`Semana 7`, title:"Simulado cronometrado", color:"var(--brand)",
+    focus:"Reproduza as condições da prova: sem pausas, tempo controlado.",
+    items:[
+      `<li><span class="lbl">Refaça a <a href="${e24.prova}" target="_blank" rel="noopener">prova 2024</a> inteira, cronometrada.</span></li>`,
+      `<li><span class="lbl">Refaça a <a href="${e25.prova}" target="_blank" rel="noopener">prova 2025</a> inteira, cronometrada.</span></li>`,
+      `<li><span class="lbl">Corrija pelas <a href="${e24.sol}" target="_blank" rel="noopener">soluções 2024</a> e <a href="${e25.sol}" target="_blank" rel="noopener">2025</a> e compare com a Semana 1.</span></li>`,
+    ]});
+  // Semana 8 — Revisão dos difíceis
+  const hard=qs.filter(q=>q.diff==="Difícil").sort((a,b)=>TOPICS[a.code].ord-TOPICS[b.code].ord||a.yr-b.yr);
+  weeks.push({tag:`Semana 8`, title:"Revisão final — questões difíceis", color:"var(--dD)",
+    focus:"Ataque de novo as questões mais difíceis de cada tema e revise seus erros.",
+    items: hard.map(q=>{ const ex=examOf(q.lv,q.yr);
+      return planTask(qid(q.lv,q.yr,q.q),
+        `<span class="qtag">${q.yr}·Q${q.q}</span> ${TOPICS[q.code].nome}: ${q.sub} — <a href="${ex.sol}" target="_blank" rel="noopener">sol.</a>`);
+    }).concat([`<li><span class="lbl">Releia suas anotações de técnicas recorrentes e descanse na véspera. 🍀</span></li>`])});
+
+  const cards=weeks.map(w=>`<div class="week" style="--wc:${w.color}">
+    <h4><span class="wtag">${w.tag}</span> ${w.title}</h4>
+    <p class="focus">${w.focus}</p>
+    <ul>${w.items.join("")}</ul></div>`).join("");
+  return levelBar(`<span class="hint">8 semanas ≈ 2 meses · marque as questões conforme resolve</span>`)
+    + `<div class="weeks">${cards}</div>`;
+}
+
+/* ============================ PROGRESSO ============================ */
+function viewProgresso(){
+  const perLevel=[1,2,3].map(n=>{ const qs=questionsOf(n); const d=qs.filter(q=>state.qprog[qid(n,q.yr,q.q)]).length;
+    return `<div class="prog-card"><div class="t">${NIVEIS[n].nome}</div><div class="n" style="color:${LV[n]}">${d}/${qs.length}</div></div>`; }).join("");
+  const total=allQuestionsCount(), done=Object.values(state.qprog).filter(Boolean).length;
+  // por tema (nível em foco)
+  const lv=Number(state.focus), qs=questionsOf(lv);
+  const codes=Object.keys(TOPICS).filter(c=>qs.some(q=>q.code===c)).sort((a,b)=>TOPICS[a].ord-TOPICS[b].ord);
+  const byTopic=codes.map(c=>{ const tq=qs.filter(q=>q.code===c); const d=tq.filter(q=>state.qprog[qid(lv,q.yr,q.q)]).length;
+    const pct=Math.round(d/tq.length*100);
+    return `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>${TOPICS[c].nome}</span><span style="font-variant-numeric:tabular-nums;color:var(--muted)">${d}/${tq.length}</span></div>
+      <div class="bar"><i style="width:${pct}%;background:${TOPICS[c].cor}"></i></div></div>`; }).join("");
+  const pend=qs.filter(q=>!state.qprog[qid(lv,q.yr,q.q)]).sort((a,b)=>TOPICS[a.code].ord-TOPICS[b.code].ord||a.yr-b.yr)
+    .map(q=>{ const ex=examOf(lv,q.yr); return `<li>${TOPICS[q.code].nome} · ${q.yr}·Q${q.q} (${q.diff}) — <a href="${ex.prova}" target="_blank" rel="noopener">prova</a> · <a href="${ex.sol}" target="_blank" rel="noopener">sol.</a></li>`; }).join("");
   return `<div class="prog-grid">
-      <div class="prog-card"><div class="t">Concluídas (2ª fase)</div><div class="n">${done.length}/${sp.length}</div></div>
-      ${byLevel}
+      <div class="prog-card"><div class="t">Total praticado</div><div class="n">${done}/${total}</div></div>${perLevel}
     </div>
+    ${levelBar("")}
     <div class="pending">
-      <h3>Ainda faltam ${sp.length - done.length} provas de 2ª fase</h3>
-      ${pending ? `<ul>${pending}</ul>` : `<p style="color:var(--ok);font-weight:600">Tudo concluído — mandou muito bem! 🎉</p>`}
-      <button class="reset" id="resetBtn">Zerar progresso e plano</button>
+      <h3>Progresso por tema — ${NIVEIS[lv].nome}</h3>
+      ${byTopic}
+      <h3 style="margin-top:22px">Ainda faltam nesse nível</h3>
+      ${pend?`<ul>${pend}</ul>`:`<p style="color:var(--brand);font-weight:600">Tudo praticado neste nível — excelente! 🎉</p>`}
+      <button class="reset" id="resetBtn">Zerar todo o progresso</button>
     </div>`;
 }
 
-/* ---------- render root ---------- */
-function render() {
-  const m = $("#main");
-  $("#filters").classList.toggle("hidden", state.view === "plano");
-  if (state.view === "ano") m.innerHTML = viewAno();
-  else if (state.view === "nivel") m.innerHTML = viewNivel();
-  else if (state.view === "plano") m.innerHTML = viewPlano();
-  else m.innerHTML = viewProgresso();
+/* ============================ RENDER ============================ */
+function render(){
+  const m=$("#main"); const perLevelView = (state.view==="topicos"||state.view==="plano");
+  $("#filters").classList.toggle("hidden", perLevelView);
+  if(state.view==="topicos") m.innerHTML=viewTopicos();
+  else if(state.view==="plano") m.innerHTML=viewPlano();
+  else if(state.view==="ano") m.innerHTML=viewAno();
+  else if(state.view==="nivel") m.innerHTML=viewNivel();
+  else m.innerHTML=viewProgresso();
   renderMetrics();
 }
-
-/* ---------- extras ---------- */
-function renderExtras() {
-  $("#extrasBody").innerHTML = Object.entries(EXTRAS).map(([title, links]) =>
-    `<h5>${title}</h5><div class="extras-links">${links.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>`
-  ).join("");
+function renderExtras(){
+  $("#extrasBody").innerHTML=Object.entries(EXTRAS).map(([title,links])=>
+    `<h5>${title}</h5><div class="extras-links">${links.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>`).join("");
 }
 
-/* ---------- events ---------- */
-$("#viewSeg").addEventListener("click", e => {
-  const b = e.target.closest("button[data-view]"); if (!b) return;
-  state.view = b.dataset.view; store.set("view", state.view);
-  $("#viewSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
-  render();
+/* ============================ EVENTOS ============================ */
+$("#viewSeg").addEventListener("click",e=>{ const b=e.target.closest("button[data-view]"); if(!b)return;
+  state.view=b.dataset.view; store.set("view",state.view);
+  $("#viewSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); render(); });
+$("#filters").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b)return;
+  if(b.dataset.nivel!==undefined){ state.nivel=b.dataset.nivel; store.set("fNivel",state.nivel); b.parentElement.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }
+  else if(b.dataset.fase!==undefined){ state.fase=b.dataset.fase; store.set("fFase",state.fase); b.parentElement.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }
+  render(); });
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-focus]"); if(f){ state.focus=f.dataset.focus; store.set("focus",state.focus); render(); return; }
+  const z=e.target.closest("[data-zoom]"); if(z){ z.closest(".topcard").classList.toggle("open"); return; }
+  if(e.target.id==="resetBtn"){ if(confirm("Zerar todo o progresso?")){ state.qprog={}; state.examProg={}; store.set("qprog",{}); store.set("examProg",{}); render(); } }
 });
-$("#filters").addEventListener("click", e => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  if (b.dataset.nivel !== undefined) {
-    state.nivel = b.dataset.nivel; store.set("fNivel", state.nivel);
-    b.parentElement.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
-  } else if (b.dataset.fase !== undefined) {
-    state.fase = b.dataset.fase; store.set("fFase", state.fase);
-    b.parentElement.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
-  }
-  render();
+document.addEventListener("change",e=>{ const c=e.target;
+  if(c.matches("input[type=checkbox][data-q]")){ toggleQ(c.dataset.q,c.checked);
+    const row=c.closest(".qrow"); if(row) row.classList.toggle("done",c.checked);
+    const li=c.closest("li"); if(li) li.classList.toggle("done",c.checked); }
+  if(c.matches("input[type=checkbox][data-exam]")) setExam(c.dataset.exam,c.dataset.key,c.checked);
 });
-document.addEventListener("change", e => {
-  const c = e.target;
-  if (c.matches("input[type=checkbox][data-id]")) setProg(c.dataset.id, c.dataset.key, c.checked);
-  if (c.matches("input[type=checkbox][data-plan]")) {
-    state.plan[c.dataset.plan] = c.checked; store.set("plan", state.plan);
-    c.closest("li").classList.toggle("done", c.checked);
-  }
-});
-document.addEventListener("click", e => {
-  const pn = e.target.closest("[data-plannivel]");
-  if (pn) { state.planNivel = pn.dataset.plannivel; store.set("planNivel", state.planNivel); render(); return; }
-  if (e.target.id === "resetBtn") {
-    if (confirm("Zerar todo o progresso e o plano de estudos?")) {
-      state.progress = {}; state.plan = {}; store.set("progress", {}); store.set("plan", {}); render();
-    }
-  }
-});
-$("#themeBtn").addEventListener("click", () => {
-  const cur = document.documentElement.getAttribute("data-theme")
-    || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
-});
+$("#themeBtn").addEventListener("click",()=>{ const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.setAttribute("data-theme", cur==="dark"?"light":"dark"); });
 
-/* ---------- init ---------- */
-$("#viewSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view===state.view)));
-$("#filters").querySelectorAll("[data-nivel]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.nivel===state.nivel)));
-$("#filters").querySelectorAll("[data-fase]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fase===state.fase)));
-initDate();
-renderExtras();
-render();
+/* ============================ INIT ============================ */
+$("#viewSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===state.view)));
+$("#filters").querySelectorAll("[data-nivel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.nivel===state.nivel)));
+$("#filters").querySelectorAll("[data-fase]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.fase===state.fase)));
+initDate(); renderExtras(); render();
 </script>
 </body>
 </html>
