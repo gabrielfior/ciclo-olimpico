@@ -14,3 +14,4 @@ export { KnowledgeLevelSelect } from "./KnowledgeLevelSelect";
 export { SectionRail } from "./SectionRail";
 export type { RailItem } from "./SectionRail";
 export { ThemeToggle } from "./ThemeToggle";
+export { AnalyticsPanel } from "./AnalyticsPanel";

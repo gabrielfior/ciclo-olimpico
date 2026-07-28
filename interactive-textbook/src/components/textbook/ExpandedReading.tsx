@@ -1,3 +1,5 @@
+import { useAnalytics } from "../../lib/analytics";
+
 interface ExpandedReadingProps {
   summary: string;
   children: React.ReactNode;
@@ -14,8 +16,17 @@ export function ExpandedReading({
   children,
   defaultOpen = false,
 }: ExpandedReadingProps) {
+  const { track } = useAnalytics();
   return (
-    <details className="expand" open={defaultOpen}>
+    <details
+      className="expand"
+      open={defaultOpen}
+      onToggle={(e) => {
+        if ((e.currentTarget as HTMLDetailsElement).open) {
+          track("expanded_reading", summary);
+        }
+      }}
+    >
       <summary>
         <span className="tag">Expanded reading</span>
         {summary}

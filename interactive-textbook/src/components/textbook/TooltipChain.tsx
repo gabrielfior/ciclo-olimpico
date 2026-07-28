@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import { CONCEPTS } from "../../content/concepts";
+import { useAnalytics } from "../../lib/analytics";
 import {
   LevelContext,
   TooltipControl,
@@ -31,10 +32,30 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+type Pt = { x: number; y: number };
+
+/** Signed area sign of triangle (a,b,c). */
+const cross = (a: Pt, b: Pt, c: Pt) =>
+  (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+
+/** True if point p is inside triangle (a,b,c). */
+function pointInTriangle(p: Pt, a: Pt, b: Pt, c: Pt): boolean {
+  const d1 = cross(p, a, b);
+  const d2 = cross(p, b, c);
+  const d3 = cross(p, c, a);
+  const neg = d1 < 0 || d2 < 0 || d3 < 0;
+  const pos = d1 > 0 || d2 > 0 || d3 > 0;
+  return !(neg && pos);
+}
+
 export function TooltipProvider({ children }: { children: React.ReactNode }) {
+  const { track } = useAnalytics();
   const [nodes, setNodes] = useState<OpenNode[]>([]);
   const nodesRef = useRef<OpenNode[]>([]);
   nodesRef.current = nodes;
+
+  // Lagging anchor for the safe-corridor (aim) detection.
+  const aimAnchor = useRef<Pt>({ x: 0, y: 0 });
 
   const keyCounter = useRef(0);
   const openTimer = useRef<number | null>(null);
@@ -101,6 +122,7 @@ export function TooltipProvider({ children }: { children: React.ReactNode }) {
       const circular = ancestors.some((n) => n.concept === concept);
       const key = ++keyCounter.current;
       const node: OpenNode = { key, concept, level, rect, locked: false, circular };
+      track("tooltip_open", `${concept}${circular ? " (circular)" : ""}`);
 
       setNodes(() => {
         let next = [...ancestors, node]; // replaces anything at/below this level
@@ -128,7 +150,7 @@ export function TooltipProvider({ children }: { children: React.ReactNode }) {
         );
       }
     },
-    [lockNode],
+    [lockNode, track],
   );
 
   const requestOpen = useCallback(
@@ -182,6 +204,43 @@ export function TooltipProvider({ children }: { children: React.ReactNode }) {
     },
     [scheduleGrace],
   );
+
+  // Safe corridor (spec 2.2.3): while the cursor travels diagonally toward the
+  // deepest tooltip, cancel any pending dismissal so the chain survives the
+  // trip. Uses a lagging anchor point + point-in-triangle "aim" test rather
+  // than an overlay, so the cursor is never trapped inside its own polygon.
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      const cur: Pt = { x: e.clientX, y: e.clientY };
+      const anchor = aimAnchor.current;
+      const list = nodesRef.current;
+      if (list.length && graceTimer.current !== null) {
+        const deepest = list.reduce((a, b) => (b.level > a.level ? b : a));
+        const el = document.querySelector<HTMLElement>(
+          `[data-tt-key="${deepest.key}"]`,
+        );
+        if (el) {
+          const r = el.getBoundingClientRect();
+          let edgeX: number | null = null;
+          if (cur.x < r.left) edgeX = r.left;
+          else if (cur.x > r.right) edgeX = r.right;
+          if (edgeX !== null) {
+            const c1: Pt = { x: edgeX, y: r.top };
+            const c2: Pt = { x: edgeX, y: r.bottom };
+            if (pointInTriangle(cur, anchor, c1, c2)) {
+              clearTimer(graceTimer); // aiming at the tooltip — keep it alive
+            }
+          }
+        }
+      }
+      // let the anchor lag behind so the triangle has width to work with
+      const dx = cur.x - anchor.x;
+      const dy = cur.y - anchor.y;
+      if (dx * dx + dy * dy > 144) aimAnchor.current = cur;
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
+  }, []);
 
   // Esc closes the whole chain; scrolling dismisses it (anchors would drift).
   useEffect(() => {
@@ -268,6 +327,7 @@ function Tooltip({
   return (
     <div
       ref={el}
+      data-tt-key={node.key}
       className={className}
       style={{
         left: pos?.left ?? -9999,

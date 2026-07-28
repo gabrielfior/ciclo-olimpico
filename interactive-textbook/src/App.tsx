@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import {
+  AnalyticsPanel,
   ConceptLink,
   Equation,
   ExclusionContext,
@@ -17,8 +18,10 @@ import {
   type RailItem,
 } from "./components/textbook";
 import { ActionPotentialSimulator } from "./components/widgets/ActionPotentialSimulator";
+import { Quiz } from "./components/widgets/Quiz";
 import { CONCEPTS } from "./content/concepts";
 import { DEFAULT_LEVEL_ID, KNOWLEDGE_LEVELS } from "./content/knowledgeLevels";
+import { AnalyticsProvider, useAnalytics } from "./lib/analytics";
 
 const RAIL: RailItem[] = [
   { id: "s1", label: "The resting state" },
@@ -68,7 +71,21 @@ const NOTES: NoteItem[] = [
 ];
 
 export default function App() {
+  return (
+    <AnalyticsProvider>
+      <TextbookApp />
+    </AnalyticsProvider>
+  );
+}
+
+function TextbookApp() {
+  const { track } = useAnalytics();
   const [levelId, setLevelId] = useState(DEFAULT_LEVEL_ID);
+
+  const changeLevel = (id: string) => {
+    setLevelId(id);
+    track("level_change", id);
+  };
 
   const known = useMemo(() => {
     const lvl = KNOWLEDGE_LEVELS.find((l) => l.id === levelId);
@@ -92,7 +109,7 @@ export default function App() {
               <b>Interactive Textbook</b> — Vite · React · TS · Tailwind build
             </span>
             <span className="spacer" />
-            <KnowledgeLevelSelect value={levelId} onChange={setLevelId} />
+            <KnowledgeLevelSelect value={levelId} onChange={changeLevel} />
             <ThemeToggle />
           </div>
         </div>
@@ -279,6 +296,24 @@ export default function App() {
                 in one direction and sets a ceiling on firing rate.
                 <Footnote n={3} />
               </p>
+
+              <Quiz
+                id="q-amplitude"
+                question="A neuron is stimulated twice as strongly as before, well above threshold. What happens to the action potential it fires?"
+                options={[
+                  { text: "It has the same amplitude as before" , correct: true },
+                  { text: "Its amplitude roughly doubles" },
+                  { text: "It reaches threshold twice as fast and grows taller" },
+                  { text: "Nothing — a stronger stimulus prevents firing" },
+                ]}
+                explanation={
+                  <>
+                    Above threshold the spike is <b>all-or-none</b>: amplitude is
+                    fixed by the ion gradients, not the stimulus. A stronger
+                    stimulus raises the firing <em>rate</em>, never the height.
+                  </>
+                }
+              />
             </Section>
 
             <Section id="s4" num="7.4" title="Equilibrium, quantified">
@@ -333,6 +368,8 @@ export default function App() {
           the concept-loop worker pool described in the spec.
         </footer>
       </div>
+
+      <AnalyticsPanel />
       </TooltipProvider>
     </ExclusionContext.Provider>
   );
