@@ -1,10 +1,13 @@
+import { useMemo, useState } from "react";
 import {
   ConceptLink,
   Equation,
+  ExclusionContext,
   ExpandedReading,
   Figure,
   Footnote,
   Footnotes,
+  KnowledgeLevelSelect,
   ReadingGuide,
   Section,
   SectionRail,
@@ -14,6 +17,8 @@ import {
   type RailItem,
 } from "./components/textbook";
 import { ActionPotentialSimulator } from "./components/widgets/ActionPotentialSimulator";
+import { CONCEPTS } from "./content/concepts";
+import { DEFAULT_LEVEL_ID, KNOWLEDGE_LEVELS } from "./content/knowledgeLevels";
 
 const RAIL: RailItem[] = [
   { id: "s1", label: "The resting state" },
@@ -63,20 +68,34 @@ const NOTES: NoteItem[] = [
 ];
 
 export default function App() {
+  const [levelId, setLevelId] = useState(DEFAULT_LEVEL_ID);
+
+  const known = useMemo(() => {
+    const lvl = KNOWLEDGE_LEVELS.find((l) => l.id === levelId);
+    return new Set(lvl?.known ?? []);
+  }, [levelId]);
+
+  // Concepts that still get a tooltip = everything in the graph minus what the
+  // reader already knows.
+  const tooltipCount = useMemo(
+    () => Object.keys(CONCEPTS).filter((k) => !known.has(k)).length,
+    [known],
+  );
+
   return (
-    <TooltipProvider>
-      <div className="banner">
-        <div className="banner-inner">
-          <span className="dot" />
-          <span>
-            <b>Interactive Textbook</b> — Vite · React · TS · Tailwind build
-          </span>
-          <span>·</span>
-          <span>Dummy content demonstrating the reading experience.</span>
-          <span className="spacer" />
-          <ThemeToggle />
+    <ExclusionContext.Provider value={known}>
+      <TooltipProvider>
+        <div className="banner">
+          <div className="banner-inner">
+            <span className="dot" />
+            <span>
+              <b>Interactive Textbook</b> — Vite · React · TS · Tailwind build
+            </span>
+            <span className="spacer" />
+            <KnowledgeLevelSelect value={levelId} onChange={setLevelId} />
+            <ThemeToggle />
+          </div>
         </div>
-      </div>
 
       <div className="page">
         <header className="chapter">
@@ -94,7 +113,7 @@ export default function App() {
               Assumed background: <b>non-AP high-school biology</b>
             </span>
             <span className="chip">
-              <b>13</b> concept tooltips wired
+              <b>{tooltipCount}</b> concept tooltips active
             </span>
             <span className="chip">
               <b>2</b> gears-level widgets
@@ -138,6 +157,16 @@ export default function App() {
                   <>
                     Expand the <b>Expanded reading</b> panels for deeper detail
                     and interactive models — they never block the main flow.
+                  </>
+                ),
+              },
+              {
+                key: "level",
+                body: (
+                  <>
+                    Change <b>Reader knows</b> (top-right) to raise the assumed
+                    level: concepts the reader already understands drop their
+                    tooltips and become plain prose.
                   </>
                 ),
               },
@@ -304,7 +333,8 @@ export default function App() {
           the concept-loop worker pool described in the spec.
         </footer>
       </div>
-    </TooltipProvider>
+      </TooltipProvider>
+    </ExclusionContext.Provider>
   );
 }
 

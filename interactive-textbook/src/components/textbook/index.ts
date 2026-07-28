@@ -9,6 +9,8 @@ export { Section } from "./Section";
 export { Footnote, Footnotes } from "./Footnote";
 export type { NoteItem } from "./Footnote";
 export { ReadingGuide } from "./ReadingGuide";
+export { ExclusionContext } from "./ExclusionContext";
+export { KnowledgeLevelSelect } from "./KnowledgeLevelSelect";
 export { SectionRail } from "./SectionRail";
 export type { RailItem } from "./SectionRail";
 export { ThemeToggle } from "./ThemeToggle";
