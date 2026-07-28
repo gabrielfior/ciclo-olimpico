@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OBMEP · Central de Estudos — 2ª Fase</title>
+<style>
+  :root {
+    --bg: #f4f6f4;
+    --raise: #ffffff;
+    --ink: #14201a;
+    --muted: #55635b;
+    --faint: #8b968f;
+    --brand: #1f8a4c;         /* OBMEP-ish green, used with restraint */
+    --brand-ink: #14603a;
+    --brand-soft: rgba(31, 138, 76, 0.12);
+    --n1: #0e8a9c;            /* Nível 1 */
+    --n2: #6d4bd8;            /* Nível 2 */
+    --n3: #c9781f;            /* Nível 3 */
+    --line: rgba(20, 32, 26, 0.12);
+    --line-soft: rgba(20, 32, 26, 0.07);
+    --shadow: 0 16px 40px -22px rgba(15, 40, 25, 0.5), 0 2px 6px -3px rgba(15, 40, 25, 0.2);
+    --ok: #1f8a4c;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1411; --raise: #131d18; --ink: #e7efe9; --muted: #9aa79f; --faint: #6a766e;
+      --brand: #38c47a; --brand-ink: #8fe6b6; --brand-soft: rgba(56, 196, 122, 0.16);
+      --n1: #2fc0d3; --n2: #a48bff; --n3: #e9a94b;
+      --line: rgba(231, 239, 233, 0.15); --line-soft: rgba(231, 239, 233, 0.08);
+      --shadow: 0 20px 46px -22px rgba(0,0,0,0.7), 0 2px 8px -3px rgba(0,0,0,0.6);
+      --ok: #38c47a;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f6f4; --raise: #ffffff; --ink: #14201a; --muted: #55635b; --faint: #8b968f;
+    --brand: #1f8a4c; --brand-ink: #14603a; --brand-soft: rgba(31,138,76,0.12);
+    --n1: #0e8a9c; --n2: #6d4bd8; --n3: #c9781f;
+    --line: rgba(20,32,26,0.12); --line-soft: rgba(20,32,26,0.07);
+    --shadow: 0 16px 40px -22px rgba(15,40,25,0.5), 0 2px 6px -3px rgba(15,40,25,0.2); --ok:#1f8a4c;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1411; --raise: #131d18; --ink: #e7efe9; --muted: #9aa79f; --faint: #6a766e;
+    --brand: #38c47a; --brand-ink: #8fe6b6; --brand-soft: rgba(56,196,122,0.16);
+    --n1: #2fc0d3; --n2: #a48bff; --n3: #e9a94b;
+    --line: rgba(231,239,233,0.15); --line-soft: rgba(231,239,233,0.08);
+    --shadow: 0 20px 46px -22px rgba(0,0,0,0.7), 0 2px 8px -3px rgba(0,0,0,0.6); --ok:#38c47a;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 100px; }
+
+  /* header */
+  header.top { border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--brand-soft), transparent); }
+  .top-inner { max-width: 1080px; margin: 0 auto; padding: 34px 20px 30px; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brand); margin: 0 0 12px; display:flex; align-items:center; gap:10px; }
+  .kicker .theme { margin-left: auto; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); background: var(--raise); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .kicker .theme:hover { border-color: var(--brand); color: var(--ink); }
+  h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 800; text-wrap: balance; }
+  h1 em { color: var(--brand); font-style: normal; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 58ch; margin: 0; }
+
+  /* dashboard strip */
+  .dash { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 26px; }
+  .card-metric { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .card-metric .label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+  .card-metric .big { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .card-metric .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .card-metric input[type="date"] { margin-top: 8px; font-family: var(--mono); font-size: 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; width: 100%; }
+  .bar { height: 8px; border-radius: 999px; background: var(--line-soft); overflow: hidden; margin-top: 12px; }
+  .bar > i { display: block; height: 100%; background: var(--brand); border-radius: 999px; transition: width .3s; }
+
+  /* view switch */
+  .controls { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line-soft); margin-top: 30px; padding: 12px 0; }
+  .controls-inner { max-width: 1080px; margin: 0 auto; padding: 0 20px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .seg { display: inline-flex; background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; }
+  .seg button { font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--muted); background: transparent; border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+  @media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { color: #06120c; } }
+  :root[data-theme="dark"] .seg button[aria-pressed="true"] { color: #06120c; }
+  :root[data-theme="light"] .seg button[aria-pressed="true"] { color: #fff; }
+  .filters { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-left: auto; }
+  .fgroup { display: inline-flex; align-items: center; gap: 6px; }
+  .fgroup .flabel { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .chip { font-size: 13px; font-weight: 600; color: var(--muted); background: var(--raise); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .chip[aria-pressed="true"] { color: var(--ink); border-color: var(--brand); background: var(--brand-soft); }
+
+  main { margin-top: 26px; }
+  .group-title { font-size: 13px; font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 32px 0 14px; display: flex; align-items: baseline; gap: 10px; }
+  .group-title b { color: var(--ink); font-size: 20px; font-family: var(--sans); letter-spacing: -0.01em; }
+
+  /* exam grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .exam { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; position: relative; border-left: 4px solid var(--lv); }
+  .exam.done { opacity: .62; }
+  .exam .row1 { display: flex; align-items: center; gap: 8px; }
+  .pill { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 4px 9px; border-radius: 999px; color: var(--lv); background: color-mix(in srgb, var(--lv) 14%, transparent); border: 1px solid color-mix(in srgb, var(--lv) 40%, transparent); }
+  .pill.year { color: var(--ink); background: var(--bg); border-color: var(--line); font-variant-numeric: tabular-nums; }
+  .pill.fase { color: var(--muted); background: var(--bg); border: 1px dashed var(--line); }
+  .exam h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
+  .exam .ed { font-size: 12.5px; color: var(--faint); margin-top: -6px; }
+  .acts { display: flex; gap: 8px; }
+  .btn { flex: 1; text-align: center; text-decoration: none; font-size: 13.5px; font-weight: 650; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); color: var(--ink); background: var(--bg); transition: border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--brand); }
+  .btn.prova { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .btn.prova:hover { filter: brightness(1.07); }
+  .btn.disabled { opacity: .4; pointer-events: none; }
+  .checks { display: flex; gap: 16px; border-top: 1px solid var(--line-soft); padding-top: 11px; }
+  .checks label { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); cursor: pointer; user-select: none; }
+  .checks input { accent-color: var(--brand); width: 15px; height: 15px; }
+  .done-flag { position: absolute; top: 14px; right: 14px; font-size: 12px; color: var(--ok); font-weight: 700; opacity: 0; }
+  .exam.done .done-flag { opacity: 1; }
+
+  /* study plan */
+  .planbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+  .planbar .flabel { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .week { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .week h4 { margin: 0 0 3px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .week .wtag { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--brand); border-radius: 5px; padding: 2px 7px; }
+  .week .focus { font-size: 12.5px; color: var(--faint); margin: 0 0 12px; }
+  .week ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .week li { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; color: var(--muted); }
+  .week li input { margin-top: 2px; accent-color: var(--brand); width: 15px; height: 15px; flex: none; }
+  .week li a { color: var(--brand-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--brand) 40%, transparent); }
+  .week li.done span { text-decoration: line-through; opacity: .6; }
+
+  /* progresso view */
+  .prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 26px; }
+  .prog-card { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+  .prog-card .t { font-family: var(--mono); font-size: 10.5px; letter-spacing:.12em; text-transform: uppercase; color: var(--faint); }
+  .prog-card .n { font-size: 26px; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .pending { background: var(--raise); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); }
+  .pending h3 { margin: 0 0 12px; font-size: 15px; }
+  .pending ul { margin: 0; padding-left: 18px; }
+  .pending li { font-size: 14px; color: var(--muted); margin: 6px 0; }
+  .pending a { color: var(--brand-ink); font-weight: 600; }
+  .reset { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--faint); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  .reset:hover { border-color: #c0392b; color: #c0392b; }
+
+  /* extras */
+  details.extras { margin-top: 40px; border: 1px solid var(--line); border-radius: 14px; background: var(--raise); }
+  details.extras > summary { cursor: pointer; list-style: none; padding: 16px 18px; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+  details.extras > summary::-webkit-details-marker { display: none; }
+  details.extras > summary .chev { margin-left: auto; color: var(--faint); transition: transform .2s; }
+  details.extras[open] > summary .chev { transform: rotate(90deg); }
+  .extras-body { padding: 4px 18px 18px; }
+  .extras-body h5 { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin: 16px 0 8px; }
+  .extras-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .extras-links a { font-size: 12.5px; text-decoration: none; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  .extras-links a:hover { border-color: var(--brand); color: var(--ink); }
+
+  footer { margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); line-height: 1.7; }
+  footer a { color: var(--brand-ink); }
+  .hidden { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <p class="kicker">
+      <span>Central de Estudos · Provas OBMEP</span>
+      <button class="theme" id="themeBtn" type="button">☾ Tema</button>
+    </p>
+    <h1>Rumo à <em>2ª Fase</em> da OBMEP</h1>
+    <p class="lede">Todas as provas e soluções da 2ª fase de 2021 a 2025, organizadas para você treinar nos próximos dois meses. Escolha como visualizar, siga o plano de 8 semanas e marque seu progresso — tudo salvo neste navegador.</p>
+
+    <div class="dash">
+      <div class="card-metric">
+        <div class="label">Data da sua prova</div>
+        <input type="date" id="examDate" />
+        <div class="sub" id="countdown">—</div>
+      </div>
+      <div class="card-metric">
+        <div class="label">Provas de 2ª fase</div>
+        <div class="big" id="mTotal">15</div>
+        <div class="sub">5 edições × 3 níveis (2021–2025)</div>
+      </div>
+      <div class="card-metric">
+        <div class="label">Seu progresso</div>
+        <div class="big"><span id="mPct">0</span>%</div>
+        <div class="bar"><i id="mBar" style="width:0%"></i></div>
+      </div>
+      <div class="card-metric">
+        <div class="label">Provas concluídas</div>
+        <div class="big"><span id="mDone">0</span><span style="font-size:16px;color:var(--faint)"> / <span id="mTot2">15</span></span></div>
+        <div class="sub">prova feita + soluções revisadas</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="seg" id="viewSeg" role="tablist">
+      <button data-view="ano" aria-pressed="true">Por ano</button>
+      <button data-view="nivel" aria-pressed="false">Por nível</button>
+      <button data-view="plano" aria-pressed="false">Plano · 8 semanas</button>
+      <button data-view="progresso" aria-pressed="false">Progresso</button>
+    </div>
+    <div class="filters" id="filters">
+      <div class="fgroup">
+        <span class="flabel">Nível</span>
+        <button class="chip" data-nivel="all" aria-pressed="true">Todos</button>
+        <button class="chip" data-nivel="1" aria-pressed="false">1</button>
+        <button class="chip" data-nivel="2" aria-pressed="false">2</button>
+        <button class="chip" data-nivel="3" aria-pressed="false">3</button>
+      </div>
+      <div class="fgroup">
+        <span class="flabel">Fase</span>
+        <button class="chip" data-fase="2" aria-pressed="true">2ª</button>
+        <button class="chip" data-fase="1" aria-pressed="false">1ª</button>
+        <button class="chip" data-fase="all" aria-pressed="false">Todas</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <main id="main"></main>
+
+  <details class="extras">
+    <summary>Recursos extras <span style="font-weight:400;color:var(--faint);font-size:13px">— versões alternativas, Olimpíada Mirim e Carioca</span> <span class="chev">›</span></summary>
+    <div class="extras-body" id="extrasBody"></div>
+  </details>
+
+  <footer>
+    <b>Central de estudos não-oficial.</b> Todos os arquivos são materiais oficiais da OBMEP, apenas organizados aqui com links para o
+    <a href="https://www.obmep.org.br/provas.htm" target="_blank" rel="noopener">acervo oficial (obmep.org.br)</a>.
+    As provas abrem no Google Drive da própria OBMEP. Níveis: <b>1</b> = 6º/7º ano · <b>2</b> = 8º/9º ano · <b>3</b> = Ensino Médio.
+    Seu progresso e plano ficam salvos apenas neste navegador (localStorage).
+  </footer>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   Dados verificados (extraídos do acervo oficial obmep.org.br).
+   Todos os links são páginas /view no Google Drive da OBMEP.
+   ------------------------------------------------------------------ */
+const EDITIONS = { 2021: "16ª", 2022: "17ª", 2023: "18ª", 2024: "19ª", 2025: "20ª" };
+const NIVEIS = {
+  1: { nome: "Nível 1", desc: "6º e 7º ano do Ensino Fundamental" },
+  2: { nome: "Nível 2", desc: "8º e 9º ano do Ensino Fundamental" },
+  3: { nome: "Nível 3", desc: "Ensino Médio" },
+};
+
+// prova / soluções por edição. fase: 2 = segunda fase (foco), 1 = primeira fase.
+const EXAMS = [
+  // ---- 2ª FASE (foco principal) ----
+  { year:2021, fase:2, nivel:1, prova:"https://drive.google.com/file/d/1lHgErZPzzjSzYTiD212v1W3vZe-lptQ7/view", sol:"https://drive.google.com/file/d/1djKMDuDN2IL0CrXjJtZNvLrMyYiqS5LJ/view" },
+  { year:2021, fase:2, nivel:2, prova:"https://drive.google.com/file/d/16PzjjRpXTNydoBOj_DVnSMxHKDDWVhBr/view", sol:"https://drive.google.com/file/d/1sJbNTU53NVEedIhqWsVpa6PViQ3GYKor/view" },
+  { year:2021, fase:2, nivel:3, prova:"https://drive.google.com/file/d/13btz02PzpMuoszYnZ-vvXlzFaK5SpZqk/view", sol:"https://drive.google.com/file/d/1PkhTonb5N3cdTcOI2o0g-vW7xk4CpJKp/view" },
+
+  { year:2022, fase:2, nivel:1, prova:"https://drive.google.com/file/d/1qtJh6kcxjutTwM9NCqxnRfipeNlEWL4V/view", sol:"https://drive.google.com/file/d/1DWsI1oSF450IvM-QZ0pNNYpohR-3WclI/view" },
+  { year:2022, fase:2, nivel:2, prova:"https://drive.google.com/file/d/14cX3bxHSCwAZzmpmiYU4e2lhcMjZTGUO/view", sol:"https://drive.google.com/file/d/12veC4OHVch2RMgiNe13wKHNGAQBR8B0Z/view" },
+  { year:2022, fase:2, nivel:3, prova:"https://drive.google.com/file/d/1qJse43cBFnvE_FHDF2qk8wPLeiDcnCF9/view", sol:"https://drive.google.com/file/d/19dbDWsw456MWk-z8YE2s-EJc_k4IncQy/view" },
+
+  { year:2023, fase:2, nivel:1, prova:"https://drive.google.com/file/d/1TCtUWruWWr6UMvWlGXZJchKPK25ufWYX/view", sol:"https://drive.google.com/file/d/1XzLbFPwYid7vlL1n3fV3qSFttZ9j_6Og/view" },
+  { year:2023, fase:2, nivel:2, prova:"https://drive.google.com/file/d/1yYojVG1kRvVq3jofiMfSh9haMqXAotJJ/view", sol:"https://drive.google.com/file/d/1mz2C09Ikpz5TZ9cjkzNlM_h8mHy-F90Z/view" },
+  { year:2023, fase:2, nivel:3, prova:"https://drive.google.com/file/d/1r08i1KPJQsMcuVllgSpOPm5Hd23G13xH/view", sol:"https://drive.google.com/file/d/1FFNimpSo0rPrkupU4cTGDyjmhpTni57R/view" },
+
+  { year:2024, fase:2, nivel:1, prova:"https://drive.google.com/file/d/1AtEuTwqIQUyxqKnj8rznB-l7yV7U5Zx3/view", sol:"https://drive.google.com/file/d/1qNpWGJINbK3FKtjYvgcEy8YuLSFQMiWX/view" },
+  { year:2024, fase:2, nivel:2, prova:"https://drive.google.com/file/d/15cWqUjTams81jua8Uu0_28jJwbeoNolg/view", sol:"https://drive.google.com/file/d/1FVzJdz7HRam_Sv_Cx92aXeEk4I7SpazT/view" },
+  { year:2024, fase:2, nivel:3, prova:"https://drive.google.com/file/d/1Ol0N3LOBlZu3wnUbKMHJovuooVhlBsg0/view", sol:"https://drive.google.com/file/d/1qOhNYAZsrXLP2sGQbXnfMAMISQehL7Om/view" },
+
+  { year:2025, fase:2, nivel:1, prova:"https://drive.google.com/file/d/1zgEC42MpOvoNDaY2bK-_GSOPZ2lT18Mu/view", sol:"https://drive.google.com/file/d/1ft0qZVIc1BQD3J9m2d1BZiY4looLxQt7/view" },
+  { year:2025, fase:2, nivel:2, prova:"https://drive.google.com/file/d/1gMSvaFnFftBPRR5bmRKeXo1ZOfjmsHvO/view", sol:"https://drive.google.com/file/d/1SK4f8X5VdzROj8clhzXhSeE63OGNEX3c/view" },
+  { year:2025, fase:2, nivel:3, prova:"https://drive.google.com/file/d/1h70Hw1tE_pKUYMHyNiWsvTn1SaoH-Qcg/view", sol:"https://drive.google.com/file/d/1WCp5pEm9BKpR4E4EeV4o_aLhq6wrROnH/view" },
+
+  // ---- 1ª FASE (treino extra; 2021 não teve 1ª fase) ----
+  { year:2022, fase:1, nivel:1, prova:"https://drive.google.com/file/d/1JguYNwwXsohIb8mfIiZwP6ZHB2pN7A_J/view", sol:"https://drive.google.com/file/d/1LTqK7WuEuwUUGL2re9lLUsfVOIH3hR7s/view" },
+  { year:2022, fase:1, nivel:2, prova:"https://drive.google.com/file/d/1c42JXFwxQaxg_UDSDGd0Ot56Ues7hIqh/view", sol:"https://drive.google.com/file/d/1nLw_ak5QO8c5qKCGiEK7El-s1BBm6e1w/view" },
+  { year:2022, fase:1, nivel:3, prova:"https://drive.google.com/file/d/1qf2EYY7W6oDsVSM1JhMj_KMNxVl0mLIl/view", sol:"https://drive.google.com/file/d/1_UjTOp8KgEGOdSOwsqRM64wjSjTi59Q3/view" },
+
+  { year:2023, fase:1, nivel:1, prova:"https://drive.google.com/file/d/1FmsUWfm05YtfrWLZIn0edsAArpXonxF0/view", sol:"https://drive.google.com/file/d/10UtBGT0gMBepL8rpZIO62175tuzjguEh/view" },
+  { year:2023, fase:1, nivel:2, prova:"https://drive.google.com/file/d/1jR7LoupLvuEvZYdclIGGfyi9dc9ryIvV/view", sol:"https://drive.google.com/file/d/1OvkQTJOquHW-GosgbO7oCZoEDN6zm3NS/view" },
+  { year:2023, fase:1, nivel:3, prova:"https://drive.google.com/file/d/1cdwyAg-QTqrdClnqFB1EFXk3oBiY3mC6/view", sol:"https://drive.google.com/file/d/1HTYia6jGBO7IMvq-lpeovkEdDwahl43u/view" },
+
+  { year:2024, fase:1, nivel:1, prova:"https://drive.google.com/file/d/1z_MitHVqapoI4mPcW14-8Teo8QvLdFhg/view", sol:"https://drive.google.com/file/d/10TMXuObE2y0mJ9LEQvQh-Qu3QSVkupbg/view" },
+  { year:2024, fase:1, nivel:2, prova:"https://drive.google.com/file/d/1c6jxvTI9ZMvhws13XDbC6PSWR644u0be/view", sol:"https://drive.google.com/file/d/1O-XDh4-Q2kjmr2lzaIYUSV2X31qq2SM-/view" },
+  { year:2024, fase:1, nivel:3, prova:"https://drive.google.com/file/d/1JjCcVmGeGe1x5H1E3XD3oFcXiKRST3q4/view", sol:"https://drive.google.com/file/d/1UUPn2tt4tirl7VgYpGrksLJkj7kU4f8c/view" },
+
+  { year:2025, fase:1, nivel:1, prova:"https://drive.google.com/file/d/10amPdrx4OVcfmGoQwQ0RHxvj5J_RN9ui/view", sol:"https://drive.google.com/file/d/1mZznC5F4aMvFzTvKHh1mX2ehhhyni6HX/view" },
+  { year:2025, fase:1, nivel:2, prova:"https://drive.google.com/file/d/1zenCLUanY6pcA2vKAv0suvmdn2-NXiLx/view", sol:"https://drive.google.com/file/d/1D_ovtTXPBgjcSm-FjDsslkwnZ0uXsL9n/view" },
+  { year:2025, fase:1, nivel:3, prova:"https://drive.google.com/file/d/1-WrP8GCUYUtEbNXySex4bByT5axmG6uD/view", sol:"https://drive.google.com/file/d/1tgnpxM1zaUwGmfHGZc03b52-j4gqxBWL/view" },
+];
+
+const EXTRAS = {
+  "2025 · 1ª fase (versões 2–5) e Olimpíada Mirim": [
+    ["N1 · prova v2","https://drive.google.com/file/d/1xhxRboHXNkU5VgKhtkbegkZBeFSVmABI/view"],["N1 · sol v2","https://drive.google.com/file/d/1Yxff8MPChyWgjzPj8RM6HhkgtbUIK7Lx/view"],
+    ["N1 · prova v3","https://drive.google.com/file/d/1sWI8h5za2ppoU9wRFduIoV7FmKzyhGmp/view"],["N1 · sol v3","https://drive.google.com/file/d/1ZdjUCWB0tt0ykcmboWVHTmWkVdIUHa0G/view"],
+    ["N1 · prova v4","https://drive.google.com/file/d/14BuwJVKTxUx7_u5lWfm2DSd65CrU3Mg3/view"],["N1 · sol v4","https://drive.google.com/file/d/1eCGu-MfERaJ6SXH-vL2vb3jGf7hiKA7U/view"],
+    ["N1 · prova v5","https://drive.google.com/file/d/18YkIPGCPbTYUi1V2OFn8ipiphGXxi9fT/view"],["N1 · sol v5","https://drive.google.com/file/d/171ptl4xb2PMsFHzR8tNrLIwHBrnnri_D/view"],
+    ["N2 · prova v2","https://drive.google.com/file/d/1XqQKrQTwbl8DdlocKZHHxBzDvVHIADC4/view"],["N2 · sol v2","https://drive.google.com/file/d/1XB2HxcTwvgFoqbARglha1erNeCA5W71T/view"],
+    ["N2 · prova v3","https://drive.google.com/file/d/1-RBiHQ8LlsXfkOTu9ktDYtAe5AxjnA4Q/view"],["N2 · sol v3","https://drive.google.com/file/d/1r5YncXmv6lfPLA-kz4_4iXeTr6QHl1m2/view"],
+    ["N2 · prova v4","https://drive.google.com/file/d/1HImEEU3PemhswTq31QcPz0viDbtdaJy4/view"],["N2 · sol v4","https://drive.google.com/file/d/1nBpF2Oe6PfEoxClrQcoVOeP67wsQS3cf/view"],
+    ["N2 · prova v5","https://drive.google.com/file/d/1DayCxTXbkabs7WU9YG-V-4dSb-iP5N9z/view"],["N2 · sol v5","https://drive.google.com/file/d/17Roj0Ai_-ifrGUlvw8--NLVJiW-MPF2M/view"],
+    ["N3 · prova v2","https://drive.google.com/file/d/1-tZBfKVfvxtqPPYilicVfd39JPE3VEaV/view"],["N3 · sol v2","https://drive.google.com/file/d/17uILBtyHQirak4-wdUEnVl9PQgb8vnGt/view"],
+    ["N3 · prova v3","https://drive.google.com/file/d/1jsNjZ97Onkb-9p2uld4uIT6OvWTZp-G0/view"],["N3 · sol v3","https://drive.google.com/file/d/1zu5U11aVVPhwvWnj4zhL3J5DM5NK9vvq/view"],
+    ["N3 · prova v4","https://drive.google.com/file/d/1Eb7TYlHUxQzu8LAjsNpsEOaIEsKXmoXc/view"],["N3 · sol v4","https://drive.google.com/file/d/1DM-6xxtdZ5lsIQyVk8Xm7BJJmjjECPg1/view"],
+    ["N3 · prova v5","https://drive.google.com/file/d/1LfGohNysLiAbzooSMEwCibhDkRet20Y0/view"],["N3 · sol v5","https://drive.google.com/file/d/1XT8azvEnLZVylRSkPCNodnkX3i4izqFg/view"],
+    ["Mirim 1 · 2ª fase prova","https://drive.google.com/file/d/1YNibd5tuJ5du77IaTo-n54NaFvYqV3uu/view"],["Mirim 2 · 2ª fase prova","https://drive.google.com/file/d/1Iueijq6EsIa41Nq6ocGJ_uwXi_A8rQ17/view"],
+  ],
+  "2024 · 1ª fase (versões 2–5) e Olimpíada Mirim": [
+    ["N1 · prova v2","https://drive.google.com/file/d/1SAsXzHoMlxa2-w8_w50ilxCgqdu80vPK/view"],["N1 · prova v3","https://drive.google.com/file/d/1gw6yuPxX-FCZCOO67YupcvuaFipXxrEo/view"],
+    ["N1 · prova v4","https://drive.google.com/file/d/1OG-M16GMtVCLghL0Ws5SqnR-Mxh0-Tli/view"],["N1 · prova v5","https://drive.google.com/file/d/1hL8ac5WEQY9BGEXezpm8kni4vzSz2pEW/view"],
+    ["N2 · prova v2","https://drive.google.com/file/d/1fgn7aAAncnADha21D-lFQG9SQ90kg27Y/view"],["N2 · prova v3","https://drive.google.com/file/d/1iNa2V_zDtWgeaAv_CIJVtgzeMfzhggP3/view"],
+    ["N2 · prova v4","https://drive.google.com/file/d/1ofIPpwpvkB-xiSSPF041UTLP2eAe2RoT/view"],["N2 · prova v5","https://drive.google.com/file/d/1JNxzjtvRT_QlN7PVa7NOW73pBcgPYO45/view"],
+    ["N3 · prova v2","https://drive.google.com/file/d/1lhokes3jlsLaKgCezmvAc9SN__WpivHS/view"],["N3 · prova v3","https://drive.google.com/file/d/1LbVzXz00JRAIyHADdmVrIHRUDAW-X83J/view"],
+    ["N3 · prova v4","https://drive.google.com/file/d/1zjlKwAUlH1gOAUawS0rK4Kljm9qEXJx4/view"],["N3 · prova v5","https://drive.google.com/file/d/157BVXjgdhLWHloIg5rc7Hsj7_hl0aokR/view"],
+    ["Mirim 1 · 2ª fase prova","https://drive.google.com/file/d/1lH0hwjDi7bfMOQOtcFKIeUpRmgqt0Ely/view"],["Mirim 2 · 2ª fase prova","https://drive.google.com/file/d/1YNNxDdoGyq43uggVSvsfGZ7HrKlLA1xy/view"],
+  ],
+  "2023 · Olimpíada Mirim": [
+    ["Mirim 1 · 2ª fase prova","https://drive.google.com/file/d/1DggNOWqHJ7Pzjz3Bv8k5xkO19Si468Zz/view"],["Mirim 2 · 2ª fase prova","https://drive.google.com/file/d/1wSTt0DjtLDKVMDfHygu_RyarZL0kVpcB/view"],
+    ["Mirim 1 · 2ª fase soluções","https://drive.google.com/file/d/1EdHr2VFeJp7rhk5COkWdyc6sqQiGQvqp/view"],["Mirim 2 · 2ª fase soluções","https://drive.google.com/file/d/1m6nm69b7Up0D-VXVgdt9wd5YOAxXKpOY/view"],
+  ],
+  "2022 · Olimpíada Mirim": [
+    ["Mirim 1 · 2ª fase prova","https://drive.google.com/file/d/1n48zPM8O-0jq_vsyi-r_uWC6H6Rv13tF/view"],["Mirim 2 · 2ª fase prova","https://drive.google.com/file/d/1-iBjSrp_U5EoepgzgjX_h7fxtnwAb0_R/view"],
+    ["Mirim 1 · 2ª fase soluções","https://drive.google.com/file/d/105W-GcQFXJgsmnDFX7Ku5Wxw0mLQBIwd/view"],["Mirim 2 · 2ª fase soluções","https://drive.google.com/file/d/1w6wNNbHIPjkbCKSeYhiVKl4rDB4xb6Zz/view"],
+  ],
+  "2021 · Olimpíada Carioca e OBMEP Nível A": [
+    ["Carioca · prova N1","https://drive.google.com/file/d/1ab0LO-UJWZL0oEYeCSCrIS3cQmtcHcLl/view"],["Carioca · prova N2","https://drive.google.com/file/d/1CwiZQUpJG3R1grAD-8KyDlBESUIuVWqk/view"],
+    ["Carioca · prova N3","https://drive.google.com/file/d/1DNOr4nauxzIqxmp8PHVEWo-RFmaSbbm_/view"],["Carioca · prova N4","https://drive.google.com/file/d/1huawImkjJ1_5Cc_qJUFFv291K3E12N_v/view"],
+    ["Carioca · sol N1","https://drive.google.com/file/d/1ajH-yFGWQtsUbWxLHfvAsnRTHBrZgfuc/view"],["Carioca · sol N2","https://drive.google.com/file/d/1tW2PzJ5pQqUUSWiTJz8S0hyG8UQ17y0F/view"],
+    ["Carioca · sol N3","https://drive.google.com/file/d/1wUw8nvUmzJO4bUYwsoC-YT7iWxomoCSC/view"],["Carioca · sol N4","https://drive.google.com/file/d/10-0jLDZxrjCQtbN-I1pUK5muEDh3kDs7/view"],
+    ["OBMEP Nível A · prova","https://drive.google.com/file/d/1GmV6Al8jEZPWpavh8vtztY5CI5caL3fz/view"],["OBMEP Nível A · soluções","https://drive.google.com/file/d/1_Q6FqdOzKVx0tYicM8BTjnpK7k2CqkUK/view"],
+  ],
+};
+
+/* ------------------------------------------------------------------ */
+const $ = (s, r=document) => r.querySelector(s);
+const LV = { 1: "var(--n1)", 2: "var(--n2)", 3: "var(--n3)" };
+const examId = e => `${e.year}-f${e.fase}-n${e.nivel}`;
+
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem("obmep."+k)) ?? d; } catch { return d; } },
+  set(k, v){ localStorage.setItem("obmep."+k, JSON.stringify(v)); },
+};
+
+let state = {
+  view: store.get("view", "ano"),
+  nivel: store.get("fNivel", "all"),
+  fase: store.get("fFase", "2"),
+  planNivel: store.get("planNivel", "1"),
+  progress: store.get("progress", {}),   // examId -> {p:bool, s:bool}
+  plan: store.get("plan", {}),            // taskId -> bool
+};
+
+/* ---------- countdown ---------- */
+function initDate() {
+  const inp = $("#examDate");
+  let saved = store.get("examDate", null);
+  if (!saved) {
+    const d = new Date(); d.setDate(d.getDate() + 60);
+    saved = d.toISOString().slice(0,10);
+    store.set("examDate", saved);
+  }
+  inp.value = saved;
+  inp.addEventListener("change", () => { store.set("examDate", inp.value); renderCountdown(); });
+  renderCountdown();
+}
+function renderCountdown() {
+  const v = $("#examDate").value;
+  const el = $("#countdown");
+  if (!v) { el.textContent = "defina a data"; return; }
+  const today = new Date(); today.setHours(0,0,0,0);
+  const target = new Date(v + "T00:00:00");
+  const days = Math.round((target - today) / 86400000);
+  if (days < 0) el.textContent = "prova já realizada";
+  else if (days === 0) el.textContent = "é hoje! boa prova 🍀";
+  else el.textContent = `faltam ${days} dias · ~${Math.max(1,Math.ceil(days/7))} semanas`;
+}
+
+/* ---------- progress helpers ---------- */
+function prog(id){ return state.progress[id] || {p:false, s:false}; }
+function setProg(id, key, val){
+  const cur = prog(id); cur[key] = val; state.progress[id] = cur; store.set("progress", state.progress);
+  renderMetrics();
+}
+function isDone(id){ const p = prog(id); return p.p && p.s; }
+
+function secondPhaseList(){ return EXAMS.filter(e => e.fase === 2); }
+
+function renderMetrics() {
+  const sp = secondPhaseList();
+  const done = sp.filter(e => isDone(examId(e))).length;
+  const pct = Math.round(done / sp.length * 100);
+  $("#mDone").textContent = done;
+  $("#mPct").textContent = pct;
+  $("#mBar").style.width = pct + "%";
+  // refresh done styling on visible cards
+  document.querySelectorAll(".exam").forEach(card => {
+    const id = card.dataset.id;
+    card.classList.toggle("done", isDone(id));
+  });
+}
+
+/* ---------- exam card ---------- */
+function examCard(e) {
+  const id = examId(e);
+  const p = prog(id);
+  const faseTxt = e.fase === 2 ? "2ª fase" : "1ª fase";
+  const solLabel = e.fase === 2 ? "Soluções" : "Soluções";
+  return `<article class="exam ${isDone(id)?'done':''}" data-id="${id}" style="--lv:${LV[e.nivel]}">
+    <span class="done-flag">✓ concluída</span>
+    <div class="row1">
+      <span class="pill">Nível ${e.nivel}</span>
+      <span class="pill year">${e.year}</span>
+      <span class="pill fase">${faseTxt}</span>
+    </div>
+    <div>
+      <h3>${NIVEIS[e.nivel].nome} — ${faseTxt} ${e.year}</h3>
+      <div class="ed">${EDITIONS[e.year]} OBMEP · ${NIVEIS[e.nivel].desc}</div>
+    </div>
+    <div class="acts">
+      <a class="btn prova" href="${e.prova}" target="_blank" rel="noopener">Abrir prova ↗</a>
+      <a class="btn ${e.sol?'':'disabled'}" href="${e.sol||'#'}" target="_blank" rel="noopener">${solLabel} ↗</a>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" data-id="${id}" data-key="p" ${p.p?'checked':''}> Fiz a prova</label>
+      <label><input type="checkbox" data-id="${id}" data-key="s" ${p.s?'checked':''}> Revisei soluções</label>
+    </div>
+  </article>`;
+}
+
+function filtered() {
+  return EXAMS.filter(e => {
+    if (state.nivel !== "all" && String(e.nivel) !== state.nivel) return false;
+    if (state.fase !== "all" && String(e.fase) !== state.fase) return false;
+    return true;
+  });
+}
+
+/* ---------- views ---------- */
+function viewAno() {
+  const list = filtered();
+  const years = [...new Set(list.map(e => e.year))].sort((a,b)=>b-a);
+  return years.map(y => {
+    const cards = list.filter(e => e.year === y)
+      .sort((a,b)=> a.fase-b.fase || a.nivel-b.nivel).map(examCard).join("");
+    return `<div class="group-title"><span>${EDITIONS[y]} OBMEP</span><b>${y}</b></div><div class="grid">${cards}</div>`;
+  }).join("") || empty();
+}
+function viewNivel() {
+  const list = filtered();
+  return [1,2,3].filter(n => state.nivel==="all" || state.nivel===String(n)).map(n => {
+    const cards = list.filter(e => e.nivel === n)
+      .sort((a,b)=> b.year-a.year || a.fase-b.fase).map(examCard).join("");
+    if (!cards) return "";
+    return `<div class="group-title"><span>${NIVEIS[n].desc}</span><b>${NIVEIS[n].nome}</b></div><div class="grid">${cards}</div>`;
+  }).join("") || empty();
+}
+function empty(){ return `<p style="color:var(--muted);padding:20px 0">Nenhuma prova com esses filtros.</p>`; }
+
+/* ---------- study plan (8 semanas) ---------- */
+function planWeeks(n) {
+  const sp = e => `<a href="${e.prova}" target="_blank" rel="noopener">prova ${e.year}</a>`;
+  const so = e => `<a href="${e.sol}" target="_blank" rel="noopener">soluções ${e.year}</a>`;
+  const ex = y => EXAMS.find(e => e.fase===2 && e.nivel===n && e.year===y);
+  const [p21,p22,p23,p24,p25] = [2021,2022,2023,2024,2025].map(ex);
+  return [
+    { tag:"Semana 1", focus:"Diagnóstico — descubra seu ponto de partida", tasks:[
+      [`Faça a ${sp(p21)} inteira, sem consultar nada, cronometrando.`],
+      [`Corrija com as ${so(p21)} e anote os temas em que travou.`],
+    ]},
+    { tag:"Semana 2", focus:"Prova 2022 + estudo dirigido", tasks:[
+      [`Resolva a ${sp(p22)} com tempo livre.`],
+      [`Estude cada questão pelas ${so(p22)}, reescrevendo as soluções com suas palavras.`],
+    ]},
+    { tag:"Semana 3", focus:"Prova 2023 + aprofundar temas fracos", tasks:[
+      [`Resolva a ${sp(p23)}.`],
+      [`Revise pelas ${so(p23)} e liste 3 técnicas novas que aprendeu.`],
+    ]},
+    { tag:"Semana 4", focus:"Prova 2024", tasks:[
+      [`Resolva a ${sp(p24)}.`],
+      [`Confira com as ${so(p24)}; refaça sozinho as que errou.`],
+    ]},
+    { tag:"Semana 5", focus:"Prova 2025 (a mais recente)", tasks:[
+      [`Resolva a ${sp(p25)}.`],
+      [`Estude as ${so(p25)} com atenção ao formato atual da banca.`],
+    ]},
+    { tag:"Semana 6", focus:"Refazer os erros — onde o ganho é maior", tasks:[
+      [`Junte todas as questões que errou (2021–2025) e refaça-as do zero.`],
+      [`Para cada uma, escreva por que errou: conceito, conta ou interpretação?`],
+    ]},
+    { tag:"Semana 7", focus:"Simulado em condição de prova", tasks:[
+      [`Refaça a ${sp(p24)} e a ${sp(p25)} cronometradas, sem pausas.`],
+      [`Corrija e compare seu desempenho com a Semana 1.`],
+    ]},
+    { tag:"Semana 8", focus:"Revisão final e confiança", tasks:[
+      [`Releia suas anotações de técnicas recorrentes (contagem, divisibilidade, geometria, lógica).`],
+      [`Revise as soluções das questões mais difíceis; descanse na véspera.`],
+    ]},
+  ];
+}
+function viewPlano() {
+  const n = Number(state.planNivel);
+  const weeks = planWeeks(n);
+  const cards = weeks.map((w, wi) => {
+    const items = w.tasks.map((t, ti) => {
+      const tid = `n${n}-w${wi}-t${ti}`;
+      const done = !!state.plan[tid];
+      return `<li class="${done?'done':''}"><input type="checkbox" data-plan="${tid}" ${done?'checked':''}><span>${t[0]}</span></li>`;
+    }).join("");
+    return `<div class="week"><h4><span class="wtag">${w.tag}</span></h4><p class="focus">${w.focus}</p><ul>${items}</ul></div>`;
+  }).join("");
+  return `<div class="planbar">
+      <span class="flabel">Plano para o</span>
+      <div class="fgroup">
+        <button class="chip" data-plannivel="1" aria-pressed="${state.planNivel==='1'}">Nível 1</button>
+        <button class="chip" data-plannivel="2" aria-pressed="${state.planNivel==='2'}">Nível 2</button>
+        <button class="chip" data-plannivel="3" aria-pressed="${state.planNivel==='3'}">Nível 3</button>
+      </div>
+      <span style="color:var(--faint);font-size:13px">8 semanas ≈ 2 meses · uma prova por semana + revisão</span>
+    </div>
+    <div class="weeks">${cards}</div>`;
+}
+
+/* ---------- progresso ---------- */
+function viewProgresso() {
+  const sp = secondPhaseList();
+  const done = sp.filter(e => isDone(examId(e)));
+  const byLevel = [1,2,3].map(n => {
+    const l = sp.filter(e => e.nivel===n);
+    const d = l.filter(e => isDone(examId(e))).length;
+    return `<div class="prog-card"><div class="t">${NIVEIS[n].nome}</div><div class="n" style="color:${LV[n]}">${d}/${l.length}</div></div>`;
+  }).join("");
+  const pending = sp.filter(e => !isDone(examId(e)))
+    .sort((a,b)=> a.nivel-b.nivel || b.year-a.year)
+    .map(e => `<li>${NIVEIS[e.nivel].nome} · ${e.year} — <a href="${e.prova}" target="_blank" rel="noopener">prova</a> · <a href="${e.sol}" target="_blank" rel="noopener">soluções</a></li>`).join("");
+  return `<div class="prog-grid">
+      <div class="prog-card"><div class="t">Concluídas (2ª fase)</div><div class="n">${done.length}/${sp.length}</div></div>
+      ${byLevel}
+    </div>
+    <div class="pending">
+      <h3>Ainda faltam ${sp.length - done.length} provas de 2ª fase</h3>
+      ${pending ? `<ul>${pending}</ul>` : `<p style="color:var(--ok);font-weight:600">Tudo concluído — mandou muito bem! 🎉</p>`}
+      <button class="reset" id="resetBtn">Zerar progresso e plano</button>
+    </div>`;
+}
+
+/* ---------- render root ---------- */
+function render() {
+  const m = $("#main");
+  $("#filters").classList.toggle("hidden", state.view === "plano");
+  if (state.view === "ano") m.innerHTML = viewAno();
+  else if (state.view === "nivel") m.innerHTML = viewNivel();
+  else if (state.view === "plano") m.innerHTML = viewPlano();
+  else m.innerHTML = viewProgresso();
+  renderMetrics();
+}
+
+/* ---------- extras ---------- */
+function renderExtras() {
+  $("#extrasBody").innerHTML = Object.entries(EXTRAS).map(([title, links]) =>
+    `<h5>${title}</h5><div class="extras-links">${links.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>`
+  ).join("");
+}
+
+/* ---------- events ---------- */
+$("#viewSeg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-view]"); if (!b) return;
+  state.view = b.dataset.view; store.set("view", state.view);
+  $("#viewSeg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
+  render();
+});
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  if (b.dataset.nivel !== undefined) {
+    state.nivel = b.dataset.nivel; store.set("fNivel", state.nivel);
+    b.parentElement.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
+  } else if (b.dataset.fase !== undefined) {
+    state.fase = b.dataset.fase; store.set("fFase", state.fase);
+    b.parentElement.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x===b)));
+  }
+  render();
+});
+document.addEventListener("change", e => {
+  const c = e.target;
+  if (c.matches("input[type=checkbox][data-id]")) setProg(c.dataset.id, c.dataset.key, c.checked);
+  if (c.matches("input[type=checkbox][data-plan]")) {
+    state.plan[c.dataset.plan] = c.checked; store.set("plan", state.plan);
+    c.closest("li").classList.toggle("done", c.checked);
+  }
+});
+document.addEventListener("click", e => {
+  const pn = e.target.closest("[data-plannivel]");
+  if (pn) { state.planNivel = pn.dataset.plannivel; store.set("planNivel", state.planNivel); render(); return; }
+  if (e.target.id === "resetBtn") {
+    if (confirm("Zerar todo o progresso e o plano de estudos?")) {
+      state.progress = {}; state.plan = {}; store.set("progress", {}); store.set("plan", {}); render();
+    }
+  }
+});
+$("#themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme")
+    || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
+
+/* ---------- init ---------- */
+$("#viewSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view===state.view)));
+$("#filters").querySelectorAll("[data-nivel]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.nivel===state.nivel)));
+$("#filters").querySelectorAll("[data-fase]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fase===state.fase)));
+initDate();
+renderExtras();
+render();
+</script>
+</body>
+</html>
