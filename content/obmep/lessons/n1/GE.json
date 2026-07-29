@@ -1,0 +1,70 @@
+{
+  "intro": "Na 2ª fase da OBMEP Nível 1, a Geometria quase sempre aparece como figuras que você pode desenhar e contar com calma: quadrados feitos de quadradinhos, mosaicos de triângulos, hexágonos coloridos num tabuleiro, retângulos recortados em pedaços iguais. Parece muita coisa, mas quase tudo se resolve com uma só ideia: quebre a figura em pecinhas do tamanho que você conhece e depois some. Imagine montar um quebra-cabeça ao contrário: em vez de encaixar, você separa. Quando você aprende a enxergar a figura como um monte de peças pequenas, boa parte dessas questões vira só uma contagem feita com cuidado.",
+  "dica": "Antes de calcular qualquer coisa, desenhe a figura e corte-a em pecinhas pequenas e iguais que você saiba medir. Depois é só contar quantas há e somar.",
+  "conceitos": [
+    {
+      "texto": "Área é o espaço que a figura ocupa por dentro. Num quadriculado fica fácil de imaginar: é só contar quantos quadradinhos cabem dentro dela.",
+      "svg": "<svg viewBox=\"0 0 300 170\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui,sans-serif\" font-size=\"11\" role=\"img\" aria-label=\"Retângulo dividido em quadradinhos de lado 1 para contar a área\"><rect x=\"70\" y=\"24\" width=\"112\" height=\"84\" fill=\"#e0873a\" fill-opacity=\"0.12\" stroke=\"#e0873a\" stroke-width=\"1.8\"/><line x1=\"98\" y1=\"24\" x2=\"98\" y2=\"108\" stroke=\"#e0873a\" stroke-width=\"1\" opacity=\"0.7\"/><line x1=\"126\" y1=\"24\" x2=\"126\" y2=\"108\" stroke=\"#e0873a\" stroke-width=\"1\" opacity=\"0.7\"/><line x1=\"154\" y1=\"24\" x2=\"154\" y2=\"108\" stroke=\"#e0873a\" stroke-width=\"1\" opacity=\"0.7\"/><line x1=\"70\" y1=\"52\" x2=\"182\" y2=\"52\" stroke=\"#e0873a\" stroke-width=\"1\" opacity=\"0.7\"/><line x1=\"70\" y1=\"80\" x2=\"182\" y2=\"80\" stroke=\"#e0873a\" stroke-width=\"1\" opacity=\"0.7\"/><text x=\"118\" y=\"126\">4 quadradinhos de largura</text><text x=\"28\" y=\"70\" transform=\"rotate(-90 28 70)\">3 de altura</text><text x=\"92\" y=\"150\" font-size=\"12\">4 × 3 = 12 quadradinhos</text></svg>",
+      "legenda": "A área é o número de quadradinhos de lado 1 que cabem dentro da figura."
+    },
+    "Para achar a área de um quadrado, você multiplica o lado por ele mesmo. Um quadrado de lado 2, por exemplo, tem 2 × 2 = 4 quadradinhos. Num retângulo é parecido: multiplique a base pela altura.",
+    "Perímetro é o comprimento do contorno, o caminho que você faz andando pela borda da figura. Basta somar todos os ladinhos que ficam na beirada.",
+    "Toda figura grande pode ser cortada em pedaços menores, e a área do todo é a soma das áreas dos pedaços. Isso também funciona ao contrário: se a figura tem um buraco, você pega o todo e tira o buraco.",
+    "Quando você recorta uma figura e monta outra com as mesmas peças, a área continua a mesma. Faz sentido: você só mudou as peças de lugar, ninguém tirou nem acrescentou espaço.",
+    {
+      "texto": "Peças iguais têm sempre a mesma área. Então, se você divide um quadrado em 4 triângulos iguais, cada triângulo é exatamente a quarta parte da área do quadrado.",
+      "svg": "<svg viewBox=\"0 0 300 180\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui,sans-serif\" font-size=\"11\" role=\"img\" aria-label=\"Quadrado dividido pelas duas diagonais em quatro triângulos iguais\"><rect x=\"95\" y=\"25\" width=\"110\" height=\"110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"95\" y1=\"25\" x2=\"205\" y2=\"135\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"205\" y1=\"25\" x2=\"95\" y2=\"135\" stroke=\"currentColor\" stroke-width=\"1.2\"/><polygon points=\"95,25 205,25 150,80\" fill=\"#e0873a\" fill-opacity=\"0.16\" stroke=\"#e0873a\" stroke-width=\"1.8\"/><text x=\"131\" y=\"55\" font-size=\"12\">¼</text><text x=\"78\" y=\"160\">4 triângulos iguais: cada um vale ¼ do quadrado</text></svg>",
+      "legenda": "As duas diagonais partem o quadrado em 4 triângulos iguais, cada um com a quarta parte da área."
+    }
+  ],
+  "tecnicas": [
+    {
+      "nome": "Corte a figura em peças que você conhece",
+      "texto": "Use quando a figura tem um formato estranho, mas dá para cortá-la em quadrados e triângulos simples, como no mosaico de 2024. Primeiro descubra a área de uma pecinha: o quadradinho de lado 2 vale 4, e cada triângulo dele vale 1. Depois conte quantas peças de cada tipo aparecem em cada região e some tudo. É como contar por cor: primeiro os quadrados, depois os triângulos."
+    },
+    {
+      "nome": "Conte os quadradinhos do quadriculado",
+      "texto": "Use quando os lados são números inteiros, como nos quadrados formados por quadrados de 2021. Pense na área como o número de quadradinhos de lado 1 que cabem dentro: um quadrado de lado 5 tem 5 × 5 = 25 quadradinhos. A partir daí você calcula quantas peças maiores cabem e quantos quadradinhos ainda faltam para completar."
+    },
+    {
+      "nome": "Ache o pedaço pela diferença: o todo menos o buraco",
+      "texto": "Use quando a figura tem um espaço vazio no meio ou você quer justo o que sobra, como no retângulo recortado de 2022. Calcule a área do todo, calcule a área da parte que falta e subtraia uma da outra. Também vale o caminho inverso: some as peças mais o buraco e você acha o total.",
+      "svg": "<svg viewBox=\"0 0 320 180\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui,sans-serif\" font-size=\"11\" role=\"img\" aria-label=\"Retângulo grande com um buraco retangular no meio: a área pedida é o todo menos o buraco\"><path d=\"M55,28 H235 V140 H55 Z M110,64 H180 V104 H110 Z\" fill-rule=\"evenodd\" fill=\"#e0873a\" fill-opacity=\"0.14\" stroke=\"#e0873a\" stroke-width=\"1.8\"/><text x=\"64\" y=\"46\">o todo</text><text x=\"126\" y=\"88\" opacity=\"0.9\">buraco</text><text x=\"250\" y=\"78\">área</text><text x=\"250\" y=\"94\">= todo</text><text x=\"250\" y=\"110\">− buraco</text></svg>",
+      "legenda": "A parte pintada é o que sobra: a área do retângulo inteiro menos a área do buraco."
+    },
+    {
+      "nome": "Ande pela borda para achar o perímetro",
+      "texto": "Use quando pedem o contorno de peças coladas umas nas outras, como nos hexágonos de 2023. Comece somando todos os lados como se as peças estivessem soltas. Aí, para cada lado que duas peças dividem entre si, tire 2 do total: aquele lado ficou escondido no meio e deixou de ser borda.",
+      "svg": "<svg viewBox=\"0 0 320 175\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui,sans-serif\" font-size=\"11\" role=\"img\" aria-label=\"Dois hexágonos colados: o lado que eles dividem fica escondido e sai do contorno\"><polygon points=\"90,49 121,67 121,103 90,121 59,103 59,67\" fill=\"#e0873a\" fill-opacity=\"0.10\" stroke=\"currentColor\" stroke-width=\"1.6\"/><polygon points=\"152,49 183,67 183,103 152,121 121,103 121,67\" fill=\"#e0873a\" fill-opacity=\"0.10\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"121\" y1=\"67\" x2=\"121\" y2=\"103\" stroke=\"#e0873a\" stroke-width=\"3\" stroke-dasharray=\"4 3\"/><text x=\"196\" y=\"82\">lado escondido</text><text x=\"196\" y=\"98\" fill=\"#e0873a\">−2 no total</text><text x=\"40\" y=\"148\">6 + 6 lados, menos 2 do lado colado no meio</text></svg>",
+      "legenda": "Cada lado que dois hexágonos dividem some do contorno: tire 2 do total para cada colagem."
+    },
+    {
+      "nome": "Organize os casos e teste um por um",
+      "texto": "Use quando o problema pede o maior, o menor ou o mínimo de peças, como achar o menor quadrado ou o menor número de losangos. Liste as possibilidades numa ordem clara, teste uma de cada vez e, no fim, mostre por que a sua resposta funciona e por que não dá para fazer melhor. Achar um exemplo é metade do caminho; explicar por que é o melhor é a outra metade."
+    }
+  ],
+  "exemplo": {
+    "year": 2024,
+    "num": 3,
+    "svg": "<svg viewBox=\"0 0 340 200\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui,sans-serif\" font-size=\"11\" role=\"img\" aria-label=\"Decomposição do mosaico numa malha: quadrado de lado 2 dividido em quatro triângulos de 1 cm² e um triângulo de 2 cm²\"><line x1=\"44\" y1=\"50\" x2=\"44\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.28\"/><line x1=\"66\" y1=\"50\" x2=\"66\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.28\"/><line x1=\"88\" y1=\"50\" x2=\"88\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.28\"/><line x1=\"110\" y1=\"50\" x2=\"110\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.28\"/><line x1=\"132\" y1=\"50\" x2=\"132\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.28\"/><line x1=\"154\" y1=\"50\" x2=\"154\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.28\"/><line x1=\"44\" y1=\"50\" x2=\"154\" y2=\"50\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.28\"/><line x1=\"44\" y1=\"72\" x2=\"154\" y2=\"72\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.28\"/><line x1=\"44\" y1=\"94\" x2=\"154\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.28\"/><rect x=\"44\" y=\"50\" width=\"44\" height=\"44\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"44\" y1=\"50\" x2=\"88\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"88\" y1=\"50\" x2=\"44\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"1\"/><polygon points=\"44,50 88,50 66,72\" fill=\"#e0873a\" fill-opacity=\"0.18\" stroke=\"#e0873a\" stroke-width=\"1.6\"/><text x=\"58\" y=\"66\" font-size=\"9.5\">1</text><text x=\"38\" y=\"44\">quadrado: lado 2 → área 4 cm²</text><text x=\"62\" y=\"108\">2</text><polygon points=\"110,94 154,94 110,50\" fill=\"#e0873a\" fill-opacity=\"0.12\" stroke=\"#e0873a\" stroke-width=\"1.8\"/><path d=\"M110,86 H118 V94\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><text x=\"118\" y=\"84\" font-size=\"9.5\">2 cm²</text><text x=\"125\" y=\"108\">2</text><text x=\"96\" y=\"74\">2</text><text x=\"96\" y=\"140\">triângulo maior = 2 cm²  (¼ do quadrado = 1 cm²)</text><text x=\"214\" y=\"52\" font-size=\"12\">Totais</text><text x=\"214\" y=\"72\">amarela = 4 cm²</text><text x=\"214\" y=\"90\">branca = 12 cm²</text><text x=\"214\" y=\"108\">cinza = 40 cm²</text></svg>",
+    "legenda": "Na malha, o quadrado de lado 2 cm (área 4) parte-se em 4 triângulos de 1 cm² e o triângulo maior vale 2 cm²; contando as peças de cada cor: amarela 4, branca 12 e cinza 40 cm²."
+  },
+  "diveDeep": [
+    {
+      "titulo": "Cortar e montar sem perder área",
+      "texto": "Um truque muito forte é reorganizar os pedaços de uma figura para que fiquem mais fáceis de medir. No problema de 2022, um retângulo 16 × 6 é cortado em 4 triângulos iguais, e esses triângulos se juntam formando um quadrado com um buraco quadrado no meio. Como recortar e mover não cria nem apaga espaço, a área dos 4 triângulos mais o buraco tem que ser igual à área do quadrado grande. Cada triângulo tem área 24 e o buraco tem área 4, então o quadrado grande tem 4 × 24 + 4 = 100. Para um quadrado ter área 100, o lado precisa ser o número que multiplicado por ele mesmo dá 100, ou seja, √100 = 10. Sempre que puder, tente encaixar as peças de um jeito mais simples de calcular."
+    },
+    {
+      "titulo": "Por que alguns perímetros nunca podem ser ímpares",
+      "texto": "No tabuleiro de hexágonos de 2023, cada hexágono sozinho tem 6 lados, e toda vez que dois hexágonos se colam eles escondem 2 lados. Repare no que acontece: você começa somando 6 por hexágono (e 6 é sempre par) e só tira números pares desse total. Somando pares e tirando pares, o resultado continua par para sempre; ele nunca consegue virar um número ímpar. Perceber esse tipo de padrão que 'se mantém' é muito útil: às vezes ele explica por que uma coisa é impossível sem que você precise testar caso por caso."
+    }
+  ],
+  "erros": [
+    "Confundir área com perímetro. Área é o espaço de dentro (medido em cm²) e perímetro é o contorno (medido em cm). Leia o enunciado com atenção e veja qual dos dois estão pedindo.",
+    "Esquecer de contar alguma peça de uma região, ou contar a mesma peça duas vezes. Vá marcando com o lápis cada pedaço que você já contou.",
+    "Achar que um quadrado de lado 4 tem área 4 × 2 = 8. A área é lado × lado = 4 × 4 = 16. Não confunda multiplicar os lados com somar os lados.",
+    "No perímetro de peças coladas, somar 6 por hexágono e esquecer de tirar 2 para cada lado que fica escondido entre duas peças.",
+    "Responder o maior ou o menor caso sem justificar. Não basta achar um exemplo: você também precisa explicar por que não existe um resultado melhor que o seu.",
+    "Tentar resolver tudo de cabeça. Sem desenhar a figura e anotar nela as medidas que você já conhece, é muito fácil se perder na contagem."
+  ]
+}

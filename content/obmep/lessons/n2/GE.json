@@ -1,0 +1,73 @@
+{
+  "intro": "Na 2ª fase da OBMEP, a Geometria do Nível 2 raramente pede uma fórmula pronta — ela pede que você OLHE a figura com calma e a reorganize na cabeça (e no papel!). Os problemas costumam ter tapetes que se sobrepõem, quadrados cortados em pedaços e retângulos dobrados. A boa notícia é que você quase nunca precisa medir tudo: basta enxergar que uma parte da figura é igual a outra, ou recortar e remontar sem perder área. O que vale ponto aqui é o raciocínio — dividir a figura em pedaços, explicar por que dois pedaços têm a mesma área e escrever cada passo de um jeito que qualquer pessoa entenda.",
+  "dica": "Antes de fazer qualquer conta, redesenhe a figura no rascunho e marque tudo que você já sabe: lados de mesmo comprimento, ângulos de 90° e triângulos que se repetem. Muitas vezes a resposta 'aparece' só de a figura estar bem marcada.",
+  "conceitos": [
+    "Área por decomposição: se você corta uma figura em pedaços, a área dela é só a soma das áreas dos pedaços. E o mais legal: se você recorta e remonta as peças de outro jeito, a área total continua exatamente a mesma — nada some, nada aparece.",
+    {
+      "texto": "Área de regiões que se sobrepõem: quando duas figuras se cruzam, a parte comum acaba sendo contada duas vezes. Para achar a área realmente coberta, faça (área de A) + (área de B) − (área da parte que se sobrepõe). É a mesma lógica de somar dois grupos de amigos sem contar duas vezes quem está nos dois.",
+      "svg": "<svg viewBox=\"0 0 320 185\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui,sans-serif\" font-size=\"11\" role=\"img\" aria-label=\"Dois retângulos que se cruzam; a parte comum aparece destacada porque seria contada duas vezes\"><rect x=\"36\" y=\"38\" width=\"150\" height=\"74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"126\" y=\"82\" width=\"150\" height=\"74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><rect x=\"126\" y=\"82\" width=\"60\" height=\"30\" fill=\"#e0873a\" fill-opacity=\"0.2\" stroke=\"#e0873a\" stroke-width=\"1.8\"/><text x=\"58\" y=\"60\">A</text><text x=\"238\" y=\"140\">B</text><text x=\"130\" y=\"101\" font-size=\"9\" fill=\"#e0873a\">comum</text><text x=\"44\" y=\"176\">área coberta = A + B − comum</text></svg>",
+      "legenda": "Some as duas áreas e desconte a parte comum, que senão seria contada duas vezes."
+    },
+    "Triângulos de mesma base e mesma altura têm a MESMA área, mesmo quando parecem bem diferentes. A área do triângulo é (base × altura) ÷ 2, então, se base e altura são iguais, a área é igual — não importa se um é 'esticado' e o outro 'em pé'. Isso deixa você comparar áreas sem medir tudo.",
+    {
+      "texto": "Triângulos congruentes: dois triângulos são congruentes quando são cópias perfeitas um do outro (mesmos lados e mesmos ângulos), só que podem estar girados ou espelhados. Sendo cópias, eles têm lados iguais e áreas iguais. Você garante isso com um dos 'casos': LAL (dois lados iguais e o ângulo entre eles), ALA (dois ângulos iguais e o lado entre eles) ou LLL (os três lados iguais). Uma diagonal ou um eixo de simetria quase sempre cria pares assim.",
+      "svg": "<svg viewBox=\"0 0 320 195\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui,sans-serif\" font-size=\"11\" role=\"img\" aria-label=\"Uma diagonal divide o paralelogramo em dois triângulos congruentes que compartilham a diagonal\"><polygon points=\"50,40 210,40 90,150\" fill=\"#e0873a\" fill-opacity=\"0.14\" stroke=\"currentColor\" stroke-width=\"1.4\"/><polygon points=\"210,40 250,150 90,150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><line x1=\"210\" y1=\"40\" x2=\"90\" y2=\"150\" stroke=\"#e0873a\" stroke-width=\"2.2\"/><line x1=\"130\" y1=\"34\" x2=\"130\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"170\" y1=\"144\" x2=\"170\" y2=\"156\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"63\" y1=\"93\" x2=\"73\" y2=\"89\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"67\" y1=\"101\" x2=\"77\" y2=\"97\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"223\" y1=\"93\" x2=\"233\" y2=\"89\" stroke=\"currentColor\" stroke-width=\"1.2\"/><line x1=\"227\" y1=\"101\" x2=\"237\" y2=\"97\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"110\" y=\"80\">I</text><text x=\"178\" y=\"118\">II</text><text x=\"150\" y=\"182\">a diagonal é comum aos dois</text></svg>",
+      "legenda": "A diagonal cria dois triângulos congruentes (caso ALA): mesmos lados, mesma área."
+    },
+    {
+      "texto": "Teorema de Pitágoras: em um triângulo com um ângulo reto (90°), se os dois lados que formam o ângulo reto medem a e b, e o lado da frente do ângulo reto (o maior, chamado hipotenusa) mede c, então a² + b² = c². Sempre que aparecer um ângulo reto e faltar uma medida, ele é seu melhor amigo.",
+      "svg": "<svg viewBox=\"0 0 300 180\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui,sans-serif\" font-size=\"11\" role=\"img\" aria-label=\"Triângulo retângulo com catetos a e b e hipotenusa c, ilustrando a² + b² = c²\"><polygon points=\"60,150 220,150 60,30\" fill=\"#e0873a\" fill-opacity=\"0.12\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"150\" x2=\"60\" y2=\"30\" stroke=\"#e0873a\" stroke-width=\"2.2\"/><path d=\"M60,138 H72 V150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><text x=\"42\" y=\"95\">a</text><text x=\"134\" y=\"166\">b</text><text x=\"150\" y=\"84\" fill=\"#e0873a\">c</text><text x=\"132\" y=\"44\">a² + b² = c²</text></svg>",
+      "legenda": "Num triângulo retângulo, a soma dos quadrados dos catetos (a, b) é o quadrado da hipotenusa (c)."
+    },
+    {
+      "texto": "Triângulos semelhantes: são triângulos com o mesmo formato, mas tamanhos diferentes — como uma foto e sua ampliação. Se um é k vezes maior que o outro em comprimento, então a área fica k² vezes maior. Ou seja: dobrar os lados (k = 2) faz a área ficar 4 vezes maior (2² = 4). Guarde bem isso, porque é onde muita gente escorrega.",
+      "svg": "<svg viewBox=\"0 0 320 168\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui,sans-serif\" font-size=\"10.5\" role=\"img\" aria-label=\"Uma foto e sua ampliação ao dobro: com k=2 os lados dobram e a área fica 4 vezes maior\"><rect x=\"34\" y=\"84\" width=\"52\" height=\"42\" fill=\"#e0873a\" fill-opacity=\"0.14\" stroke=\"#e0873a\" stroke-width=\"1.8\"/><text x=\"56\" y=\"110\" font-size=\"11\">A</text><text x=\"54\" y=\"140\">ℓ</text><rect x=\"190\" y=\"40\" width=\"104\" height=\"84\" fill=\"#e0873a\" fill-opacity=\"0.14\" stroke=\"#e0873a\" stroke-width=\"1.8\"/><line x1=\"242\" y1=\"40\" x2=\"242\" y2=\"124\" stroke=\"#e0873a\" stroke-width=\"1\" opacity=\"0.55\"/><line x1=\"190\" y1=\"82\" x2=\"294\" y2=\"82\" stroke=\"#e0873a\" stroke-width=\"1\" opacity=\"0.55\"/><text x=\"207\" y=\"64\" font-size=\"11\">4A</text><text x=\"236\" y=\"140\">2ℓ</text><text x=\"108\" y=\"74\">k = 2</text><text x=\"102\" y=\"90\">lados ×2</text><text x=\"102\" y=\"106\">área ×4</text><text x=\"128\" y=\"126\" font-size=\"15\">→</text></svg>",
+      "legenda": "Dobrar os lados (k = 2) faz a área ficar 4 vezes maior, pois k² = 4."
+    }
+  ],
+  "tecnicas": [
+    {
+      "nome": "Recortar e remontar sem perder área",
+      "texto": "Quando a figura é cortada em pedaços e montada de novo (como o quadrado dividido em 6 peças de 2024·3 ou os recortes da Joana em 2025·3), lembre: a área total não muda. Então você pode somar as áreas das peças, ou montar uma equação dizendo que 'a área antes do recorte = a área depois do recorte'. Essa igualdade costuma dar a medida que falta."
+    },
+    {
+      "nome": "Descontar a sobreposição",
+      "texto": "Se duas figuras cobrem parte de um chão e se cruzam (os tapetes 2×7 de 2023·3), a área coberta é (soma das duas áreas) − (área da parte comum). E, para saber quanto do chão ficou livre, faça (área do chão) − (área coberta). Assim você nunca conta a parte do meio duas vezes."
+    },
+    {
+      "nome": "Comparar triângulos pela base e pela altura",
+      "texto": "Para achar uma área que você não sabe, procure um triângulo que tenha a MESMA base (apoiada na mesma reta) e a MESMA altura de um triângulo que você já conhece. Se base e altura batem, as áreas são iguais — e pronto. Foi assim que se mostrou que triângulos formados por pontos médios, ou por uma diagonal comum, têm áreas iguais (2021·5 e 2023·3)."
+    },
+    {
+      "nome": "Caçar cópias iguais usando a simetria",
+      "texto": "Fique de olho em diagonais, pontos médios e eixos de simetria: eles quase sempre criam triângulos congruentes (por LAL ou ALA), ou seja, cópias perfeitas com lados e áreas iguais. Quando você reconhece essas cópias, o problema vira uma soma de partes iguais e você foge das contas longas — foi a chave do arranjo dos tapetes de 2023·3."
+    },
+    {
+      "nome": "Usar Pitágoras quando houver ângulo reto",
+      "texto": "Achou um ângulo de 90° e está faltando uma medida (como no quadrado montado com quatro triângulos retângulos de 2022·3)? Escreva a² + b² = c², cuidando para colocar a hipotenusa (o lado maior, oposto ao ângulo reto) no lugar de c. Um truque comum: às vezes é mais fácil calcular primeiro uma área e só depois tirar a raiz quadrada para achar o lado."
+    }
+  ],
+  "exemplo": {
+    "year": 2023,
+    "num": 3,
+    "svg": "<svg viewBox=\"0 0 340 200\" fill=\"currentColor\" font-family=\"ui-sans-serif,system-ui,sans-serif\" font-size=\"11\" role=\"img\" aria-label=\"Sala quadrada 7 por 7 metros com dois tapetes 2 por 7 cruzados e sobreposicao 2 por 2 no centro\">\n<rect x=\"60\" y=\"30\" width=\"140\" height=\"140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/>\n<rect x=\"60\" y=\"80\" width=\"140\" height=\"40\" fill=\"#e0873a\" fill-opacity=\"0.12\" stroke=\"#e0873a\" stroke-width=\"1.4\"/>\n<rect x=\"110\" y=\"30\" width=\"40\" height=\"140\" fill=\"#e0873a\" fill-opacity=\"0.12\" stroke=\"#e0873a\" stroke-width=\"1.4\"/>\n<rect x=\"110\" y=\"80\" width=\"40\" height=\"40\" fill=\"#e0873a\" fill-opacity=\"0.30\" stroke=\"#e0873a\" stroke-width=\"1.4\"/>\n<text x=\"119\" y=\"24\">7 m</text>\n<text x=\"38\" y=\"104\">7 m</text>\n<text x=\"74\" y=\"66\">2×7</text>\n<text x=\"116\" y=\"160\">2×7</text>\n<text x=\"115\" y=\"103\" font-size=\"9\">2×2</text>\n<text x=\"70\" y=\"52\" opacity=\"0.75\">não coberto</text>\n<text x=\"222\" y=\"66\" opacity=\"0.9\">coberto:</text>\n<text x=\"222\" y=\"82\">2×14 − 4 = 24 m²</text>\n<text x=\"222\" y=\"122\" opacity=\"0.9\">não coberto:</text>\n<text x=\"222\" y=\"138\">49 − 24 = 25 m²</text>\n<text x=\"222\" y=\"168\" font-size=\"9.5\" opacity=\"0.7\">o centro 2×2 é</text>\n<text x=\"222\" y=\"180\" font-size=\"9.5\" opacity=\"0.7\">contado duas vezes</text>\n</svg>",
+    "legenda": "Sala 7×7 m: dois tapetes 2×7 se cruzam e o centro 2×2 é coberto duas vezes; logo o piso não coberto = 49 − (2×14 − 4) = 25 m²."
+  },
+  "diveDeep": [
+    {
+      "titulo": "Por que uma diagonal cria dois triângulos iguais",
+      "texto": "Quando dois tapetes do mesmo tamanho se cruzam, a região onde eles se sobrepõem costuma ser um quadrilátero. Trace a diagonal desse quadrilátero: ela o divide em dois triângulos. Como os tapetes têm a mesma largura, os ângulos e os lados que se correspondem coincidem, e pelo caso ALA os dois triângulos são congruentes — cópias exatas um do outro. Logo, têm áreas iguais. Perceber essa igualdade transforma um cálculo que assustava numa continha simples: basta somar partes iguais. É exatamente o coração da solução de 2023·3."
+    },
+    {
+      "titulo": "De contar quadradinhos a entender a razão de áreas",
+      "texto": "Colocar a figura sobre uma malha quadriculada (2024·3) e contar quadradinhos é a versão concreta de uma ideia muito poderosa. Se uma peça ocupa 1 quadradinho e outra ocupa 2, então uma tem metade da área da outra — sem fórmula nenhuma, só olhando. Isso já é uma amostra do resultado geral da semelhança: quando duas figuras têm o mesmo formato e uma é k vezes maior em comprimento, a área da maior é k² vezes a da menor. Grave essa frase: a razão das áreas é o QUADRADO da razão dos comprimentos. Ela evita erros bobos agora e vai ser essencial nos próximos níveis."
+    }
+  ],
+  "erros": [
+    "Somar duas figuras que se cruzam e esquecer de tirar a parte comum — assim você conta a sobreposição duas vezes (ou, tentando corrigir, acaba tirando ela em dobro).",
+    "Confundir razão de comprimentos com razão de áreas: se os lados ficam 2 vezes maiores, a área fica 4 vezes maior (2² = 4), e não 2 vezes.",
+    "Dizer que dois triângulos são congruentes ou têm a mesma área sem explicar por quê. Você precisa apontar base e altura iguais, ou citar um dos casos de congruência (LAL, ALA, LLL).",
+    "Aplicar Pitágoras sem ter certeza de qual lado é a hipotenusa: se você trocar os lados na fórmula a² + b² = c², a medida sai errada.",
+    "Pular o desenho. Sem redesenhar a figura e marcar os dados (lados iguais, ângulos retos, pontos médios), fica quase impossível enxergar os recortes e as cópias iguais que resolvem o problema."
+  ]
+}
