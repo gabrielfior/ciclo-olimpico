@@ -8,8 +8,12 @@ export class NotConfigured extends Error {
 }
 
 function cfg() {
-  const url = process.env.OBMEP_SUPABASE_URL;
-  const key = process.env.OBMEP_SUPABASE_SERVICE_KEY;
+  const url = process.env.OBMEP_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  // service_role / "secret" key — accepts a few common env names
+  const key =
+    process.env.OBMEP_SUPABASE_SERVICE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return null;
   return { url: url.replace(/\/$/, ""), key };
 }
