@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "obmep:verify": "node scripts/obmep/verify.mjs",
+    "obmep:build": "node scripts/obmep/verify.mjs && node scripts/obmep/build.mjs"
   },
   "dependencies": {
     "next": "16.2.2",
