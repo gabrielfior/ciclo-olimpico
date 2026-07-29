@@ -234,18 +234,56 @@
   footer { margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); line-height: 1.7; }
   footer a { color: var(--brand-ink); }
   .hidden { display: none !important; }
+  /* auth bar + login modal */
+  .authbar { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--muted); }
+  .authbar b { color: var(--ink); font-weight: 600; }
+  .authbar button { font-family: var(--mono); font-size: 11px; color: var(--brand-ink); background: var(--brand-soft); border: 1px solid var(--brand); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .authbar button:hover { filter: brightness(1.05); }
+  .authbar .link { background: none; border: none; color: var(--faint); text-decoration: underline; padding: 0 2px; }
+  .modal-bg { position: fixed; inset: 0; z-index: 200; background: rgba(8,16,12,.55); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 16px; }
+  .modal-bg[hidden] { display: none; }
+  .modal { position: relative; width: 100%; max-width: 400px; background: var(--raise); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 24px; }
+  .modal h2 { margin: 0 0 6px; font-size: 22px; }
+  .modal-sub { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .modal-x { position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 24px; line-height: 1; color: var(--faint); cursor: pointer; }
+  .fld { display: block; margin-bottom: 14px; }
+  .fld > span { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+  .fld select, .fld input { width: 100%; font-family: var(--sans); font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 11px 12px; }
+  .fld input { letter-spacing: .4em; }
+  .modal-msg { min-height: 18px; margin: 2px 0 12px; font-size: 13px; font-weight: 600; }
+  .modal-msg.err { color: var(--dD); } .modal-msg.ok { color: var(--brand); }
+  .modal-go { width: 100%; font-family: var(--sans); font-weight: 700; font-size: 15px; color: #fff; background: var(--brand); border: none; border-radius: 10px; padding: 13px; cursor: pointer; }
+  @media (prefers-color-scheme: dark){ .modal-go { color:#06120c; } }
+  :root[data-theme="dark"] .modal-go { color:#06120c; } :root[data-theme="light"] .modal-go { color:#fff; }
+  .modal-go:hover { filter: brightness(1.06); }
+  .modal-foot { margin: 14px 0 0; font-size: 11.5px; color: var(--faint); line-height: 1.5; }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
+<div class="modal-bg" id="loginModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Entrar">
+    <button class="modal-x" id="loginClose" aria-label="Fechar">×</button>
+    <h2>Entrar</h2>
+    <p class="modal-sub">Escolha sua turma e seu nome e use seu PIN de 4 dígitos para salvar seu progresso em qualquer aparelho.</p>
+    <label class="fld"><span>Turma</span><select id="loginClass"><option value="">Carregando…</option></select></label>
+    <label class="fld"><span>Nome</span><select id="loginName"><option value="">Selecione a turma primeiro</option></select></label>
+    <label class="fld"><span id="pinLabel">PIN (4 dígitos)</span><input id="loginPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="off" placeholder="••••" /></label>
+    <p class="modal-msg" id="loginMsg"></p>
+    <button class="modal-go" id="loginGo">Entrar</button>
+    <p class="modal-foot">Sem conta ainda? Selecione seu nome (marcado como “novo”) e crie um PIN. Guarde-o — o professor pode redefinir se você esquecer.</p>
+  </div>
+</div>
 <header class="top">
   <div class="top-inner">
     <p class="kicker">
       <span>Central de Estudos · Provas OBMEP</span>
+      <span id="authBar" class="authbar"></span>
       <button class="theme" id="themeBtn" type="button">☾ Tema</button>
     </p>
     <h1>Rumo à <em>2ª Fase</em> da OBMEP</h1>
-    <p class="lede">Provas e soluções da 2ª fase (2021–2025), com as <b>90 questões classificadas por tema e dificuldade</b>. Estude por tópico, siga o plano de 8 semanas temático e acompanhe seu progresso — tudo salvo neste navegador.</p>
+    <p class="lede">Provas e soluções da 2ª fase (2021–2025), com as <b>90 questões classificadas por tema e dificuldade</b>. Estude por tópico, siga o plano de 8 semanas temático e acompanhe seu progresso.</p>
     <div class="dash">
       <div class="card-metric">
         <div class="label">Data da sua prova</div>
@@ -512,18 +550,59 @@ const EXTRAS = {
 /* ============================ ESTADO ============================ */
 const $ = (s,r=document)=>r.querySelector(s);
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const store = {
+// preferências de UI + progresso em modo local (localStorage)
+const prefs = {
   get(k,d){ try{ return JSON.parse(localStorage.getItem("obmep2."+k)) ?? d; }catch{ return d; } },
   set(k,v){ localStorage.setItem("obmep2."+k, JSON.stringify(v)); },
 };
+const API = "/api/obmep";
+// sessão: mode 'local' (sem backend) | 'remote' (backend disponível).
+// student null em modo remote = deslogado (precisa entrar para salvar).
+let session = { mode: "local", student: prefs.get("student", null) };
 let state = {
-  view: store.get("view","topicos"),
-  nivel: store.get("fNivel","all"),
-  fase: store.get("fFase","2"),
-  focus: store.get("focus","1"),        // nível em foco (Tópicos / Plano)
-  qprog: store.get("qprog",{}),          // questões praticadas: "L-ano-q" -> bool
-  examProg: store.get("examProg",{}),    // provas: examId -> {p,s}
+  view: prefs.get("view","topicos"),
+  nivel: prefs.get("fNivel","all"),
+  fase: prefs.get("fFase","2"),
+  focus: prefs.get("focus","1"),        // nível em foco (Tópicos / Plano)
+  qprog: {},                             // preenchido por loadProgress()
+  examProg: {},
 };
+
+// ---- conversão item_key <-> estado ----
+function itemKeysToState(map){
+  const q={}, e={};
+  for(const k in map){ if(!map[k]) continue;
+    if(k.slice(0,2)==="q:") q[k.slice(2)]=true;
+    else if(k.slice(0,5)==="exam:"){ const rest=k.slice(5), i=rest.lastIndexOf(":"), id=rest.slice(0,i), key=rest.slice(i+1); (e[id]||(e[id]={p:false,s:false}))[key]=true; }
+  }
+  return {q,e};
+}
+function loadLocal(){ return { qprog: prefs.get("qprog",{}), examProg: prefs.get("examProg",{}) }; }
+async function loadProgress(){
+  try{
+    const r=await fetch(`${API}/progress`,{credentials:"same-origin"});
+    if(r.status===503){ session.mode="local"; return loadLocal(); }
+    session.mode="remote";
+    if(r.status===401){ session.student=null; prefs.set("student",null); return {qprog:{},examProg:{}}; }
+    if(r.ok){ const d=await r.json(); if(d.student){ session.student=d.student; prefs.set("student",d.student); } const m=itemKeysToState(d.progress||{}); return {qprog:m.q, examProg:m.e}; }
+  }catch{}
+  session.mode="local"; return loadLocal();
+}
+// bloqueia toggles quando há backend mas o aluno não entrou
+function gateBlocks(){
+  if(session.mode==="remote" && !session.student){ openLogin("Entre com sua turma e nome para salvar seu progresso."); render(); return true; }
+  return false;
+}
+async function saveItem(itemKey, done){
+  if(session.mode==="remote" && session.student){
+    try{
+      const r=await fetch(`${API}/progress`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({itemKey,done})});
+      if(r.status===401){ session.student=null; prefs.set("student",null); updateAuthBar(); openLogin("Sua sessão expirou — entre novamente."); render(); }
+    }catch{}
+  } else {
+    prefs.set("qprog",state.qprog); prefs.set("examProg",state.examProg);
+  }
+}
 const YEARS = [2021,2022,2023,2024,2025];
 const DCLS = {"Fácil":"f","Médio":"m","Difícil":"d"};
 const examId = e => `${e.year}-f${e.fase}-n${e.nivel}`;
@@ -547,13 +626,13 @@ function renderMetrics(){
   $("#mDone").textContent = done; $("#mTot2").textContent = total; $("#mTotal").textContent = total;
   $("#mPct").textContent = pct; $("#mBar").style.width = pct + "%";
 }
-function toggleQ(id,val){ if(val) state.qprog[id]=true; else delete state.qprog[id]; store.set("qprog",state.qprog); renderMetrics(); }
+function toggleQ(id,val){ if(gateBlocks()) return; if(val) state.qprog[id]=true; else delete state.qprog[id]; saveItem("q:"+id,val); renderMetrics(); }
 
 /* ============================ COUNTDOWN ============================ */
 function initDate(){
-  const inp=$("#examDate"); let saved=store.get("examDate",null);
-  if(!saved){ const d=new Date(); d.setDate(d.getDate()+60); saved=d.toISOString().slice(0,10); store.set("examDate",saved); }
-  inp.value=saved; inp.addEventListener("change",()=>{store.set("examDate",inp.value);renderCountdown();}); renderCountdown();
+  const inp=$("#examDate"); let saved=prefs.get("examDate",null);
+  if(!saved){ const d=new Date(); d.setDate(d.getDate()+60); saved=d.toISOString().slice(0,10); prefs.set("examDate",saved); }
+  inp.value=saved; inp.addEventListener("change",()=>{prefs.set("examDate",inp.value);renderCountdown();}); renderCountdown();
 }
 function renderCountdown(){
   const v=$("#examDate").value, el=$("#countdown");
@@ -581,8 +660,8 @@ function examCard(e){
       <label><input type="checkbox" data-exam="${id}" data-key="s" ${p.s?'checked':''}> Revisei soluções</label>
     </div></article>`;
 }
-function setExam(id,key,val){ const c=state.examProg[id]||{p:false,s:false}; c[key]=val; state.examProg[id]=c; store.set("examProg",state.examProg);
-  const card=document.querySelector(`.exam[data-exam="${id}"]`); if(card) card.classList.toggle("done", c.p&&c.s); }
+function setExam(id,key,val){ if(gateBlocks()) return; const c=state.examProg[id]||{p:false,s:false}; c[key]=val; state.examProg[id]=c; saveItem("exam:"+id+":"+key,val);
+  const card=document.querySelector(`.exam[data-exam="${id}"]`); if(card) card.classList.toggle("done", c.p&&c.s); renderMetrics(); }
 function filteredExams(){ return EXAMS.filter(e=>(state.nivel==="all"||String(e.nivel)===state.nivel)&&(state.fase==="all"||String(e.fase)===state.fase)); }
 function viewAno(){
   const list=filteredExams(); const years=[...new Set(list.map(e=>e.year))].sort((a,b)=>b-a);
@@ -764,17 +843,26 @@ function renderExtras(){
 
 /* ============================ EVENTOS ============================ */
 $("#viewSeg").addEventListener("click",e=>{ const b=e.target.closest("button[data-view]"); if(!b)return;
-  state.view=b.dataset.view; store.set("view",state.view);
+  state.view=b.dataset.view; prefs.set("view",state.view);
   $("#viewSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); render(); });
 $("#filters").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b)return;
-  if(b.dataset.nivel!==undefined){ state.nivel=b.dataset.nivel; store.set("fNivel",state.nivel); b.parentElement.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }
-  else if(b.dataset.fase!==undefined){ state.fase=b.dataset.fase; store.set("fFase",state.fase); b.parentElement.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }
+  if(b.dataset.nivel!==undefined){ state.nivel=b.dataset.nivel; prefs.set("fNivel",state.nivel); b.parentElement.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }
+  else if(b.dataset.fase!==undefined){ state.fase=b.dataset.fase; prefs.set("fFase",state.fase); b.parentElement.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); }
   render(); });
 document.addEventListener("click",e=>{
-  const f=e.target.closest("[data-focus]"); if(f){ state.focus=f.dataset.focus; store.set("focus",state.focus); render(); return; }
+  const f=e.target.closest("[data-focus]"); if(f){ state.focus=f.dataset.focus; prefs.set("focus",state.focus); render(); return; }
   const z=e.target.closest("[data-zoom]"); if(z){ z.closest(".topcard").classList.toggle("open"); return; }
-  if(e.target.id==="resetBtn"){ if(confirm("Zerar todo o progresso?")){ state.qprog={}; state.examProg={}; store.set("qprog",{}); store.set("examProg",{}); render(); } }
+  if(e.target.id==="resetBtn"){ if(confirm("Zerar todo o progresso?")) resetProgress(); }
 });
+async function resetProgress(){
+  const keys=[];
+  for(const id in state.qprog) keys.push("q:"+id);
+  for(const id in state.examProg){ const p=state.examProg[id]; if(p.p)keys.push("exam:"+id+":p"); if(p.s)keys.push("exam:"+id+":s"); }
+  state.qprog={}; state.examProg={};
+  if(session.mode==="remote" && session.student){ for(const k of keys){ await saveItem(k,false); } }
+  else { prefs.set("qprog",{}); prefs.set("examProg",{}); }
+  render();
+}
 document.addEventListener("change",e=>{ const c=e.target;
   if(c.matches("input[type=checkbox][data-q]")){ toggleQ(c.dataset.q,c.checked);
     const row=c.closest(".qrow"); if(row) row.classList.toggle("done",c.checked);
@@ -784,11 +872,80 @@ document.addEventListener("change",e=>{ const c=e.target;
 $("#themeBtn").addEventListener("click",()=>{ const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
   document.documentElement.setAttribute("data-theme", cur==="dark"?"light":"dark"); });
 
+/* ============================ AUTENTICAÇÃO (turma + nome + PIN) ============================ */
+function updateAuthBar(){
+  const bar=$("#authBar"); if(!bar) return;
+  if(session.mode!=="remote"){ bar.innerHTML=""; return; }        // modo local: sem UI de conta
+  bar.innerHTML = session.student
+    ? `<span>Aluno: <b>${esc(session.student.name)}</b></span><button class="link" id="logoutBtn">sair</button>`
+    : `<button id="loginBtn">Entrar para salvar</button>`;
+}
+function openLogin(msg){
+  if(session.mode!=="remote") return;
+  $("#loginModal").hidden=false;
+  const m=$("#loginMsg"); m.textContent=msg||""; m.className="modal-msg";
+  $("#loginPin").value=""; populateClasses();
+}
+function closeLogin(){ $("#loginModal").hidden=true; }
+async function populateClasses(){
+  const sel=$("#loginClass");
+  try{
+    const r=await fetch(`${API}/classes`,{credentials:"same-origin"}); const d=await r.json();
+    const list=d.classes||[];
+    sel.innerHTML=`<option value="">Selecione…</option>`+list.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+    if(session.student && session.student.classId){ sel.value=session.student.classId; onClassChange(); }
+  }catch{ sel.innerHTML=`<option value="">Erro ao carregar</option>`; }
+}
+async function onClassChange(){
+  const cid=$("#loginClass").value, nameSel=$("#loginName");
+  if(!cid){ nameSel.innerHTML=`<option value="">Selecione a turma primeiro</option>`; return; }
+  nameSel.innerHTML=`<option>Carregando…</option>`;
+  try{
+    const r=await fetch(`${API}/classes/${cid}/students`,{credentials:"same-origin"}); const d=await r.json();
+    nameSel.innerHTML=`<option value="">Selecione seu nome…</option>`+(d.students||[]).map(s=>`<option value="${s.id}" data-claimed="${s.claimed?1:0}">${esc(s.name)}${s.claimed?"":" (novo)"}</option>`).join("");
+  }catch{ nameSel.innerHTML=`<option value="">Erro ao carregar</option>`; }
+  updatePinLabel();
+}
+function updatePinLabel(){
+  const opt=$("#loginName").selectedOptions[0], claimed=opt && opt.dataset.claimed==="1";
+  $("#pinLabel").textContent = claimed ? "Digite seu PIN (4 dígitos)" : "Crie um PIN de 4 dígitos";
+}
+async function doLogin(){
+  const sid=$("#loginName").value, pin=$("#loginPin").value, msg=$("#loginMsg");
+  if(!sid){ msg.textContent="Selecione seu nome."; msg.className="modal-msg err"; return; }
+  if(!/^\d{4}$/.test(pin)){ msg.textContent="O PIN deve ter 4 dígitos."; msg.className="modal-msg err"; return; }
+  msg.textContent="Entrando…"; msg.className="modal-msg";
+  try{
+    const r=await fetch(`${API}/session`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId:sid,pin})});
+    if(r.status===401){ msg.textContent="PIN incorreto."; msg.className="modal-msg err"; return; }
+    if(!r.ok){ msg.textContent="Não foi possível entrar."; msg.className="modal-msg err"; return; }
+    const d=await r.json();
+    session.student=d.student; prefs.set("student",d.student);
+    const mm=itemKeysToState(d.progress||{}); state.qprog=mm.q; state.examProg=mm.e;
+    closeLogin(); updateAuthBar(); render();
+  }catch{ msg.textContent="Erro de conexão."; msg.className="modal-msg err"; }
+}
+async function doLogout(){
+  try{ await fetch(`${API}/logout`,{method:"POST",credentials:"same-origin"}); }catch{}
+  session.student=null; prefs.set("student",null); state.qprog={}; state.examProg={};
+  updateAuthBar(); render();
+}
+document.addEventListener("click",e=>{
+  if(e.target.id==="loginBtn") openLogin();
+  else if(e.target.id==="logoutBtn") doLogout();
+  else if(e.target.id==="loginClose"||e.target.id==="loginModal") closeLogin();
+  else if(e.target.id==="loginGo") doLogin();
+});
+$("#loginClass").addEventListener("change", onClassChange);
+$("#loginName").addEventListener("change", updatePinLabel);
+$("#loginPin").addEventListener("keydown", e=>{ if(e.key==="Enter") doLogin(); });
+
 /* ============================ INIT ============================ */
 $("#viewSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===state.view)));
 $("#filters").querySelectorAll("[data-nivel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.nivel===state.nivel)));
 $("#filters").querySelectorAll("[data-fase]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.fase===state.fase)));
 initDate(); renderExtras(); render();
+(async ()=>{ const p=await loadProgress(); state.qprog=p.qprog; state.examProg=p.examProg; updateAuthBar(); render(); })();
 </script>
 </body>
 </html>

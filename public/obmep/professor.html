@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OBMEP · Painel do Professor</title>
+<style>
+  :root{ --bg:#f4f6f4; --raise:#fff; --ink:#14201a; --muted:#55635b; --faint:#8b968f; --brand:#1f8a4c; --brand-ink:#14603a; --brand-soft:rgba(31,138,76,.12);
+    --line:rgba(20,32,26,.12); --line-soft:rgba(20,32,26,.07); --dD:#d1495b;
+    --shadow:0 16px 40px -22px rgba(15,40,25,.5),0 2px 6px -3px rgba(15,40,25,.2);
+    --n1:#0e8a9c; --n2:#6d4bd8; --n3:#c9781f;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  @media (prefers-color-scheme: dark){ :root{ --bg:#0d1411; --raise:#131d18; --ink:#e7efe9; --muted:#9aa79f; --faint:#6a766e; --brand:#38c47a; --brand-ink:#8fe6b6; --brand-soft:rgba(56,196,122,.16); --line:rgba(231,239,233,.15); --line-soft:rgba(231,239,233,.08); --dD:#f4808f; --n1:#2fc0d3; --n2:#a48bff; --n3:#e9a94b; } }
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}
+  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);margin:0 0 10px}
+  h1{font-size:clamp(26px,5vw,38px);margin:0 0 6px;letter-spacing:-.02em}
+  .lede{color:var(--muted);margin:0 0 26px;font-size:15px}
+  .card{background:var(--raise);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px}
+  .login{max-width:420px}
+  .fld{display:block;margin-bottom:14px}
+  .fld>span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+  .fld select,.fld input{width:100%;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px 12px}
+  .btn{font-family:var(--sans);font-weight:700;font-size:15px;color:#fff;background:var(--brand);border:none;border-radius:10px;padding:12px 18px;cursor:pointer}
+  @media (prefers-color-scheme: dark){ .btn{color:#06120c} }
+  .btn:hover{filter:brightness(1.06)}
+  .msg{min-height:18px;margin:4px 0 12px;font-size:13px;font-weight:600;color:var(--dD)}
+  .bar{height:8px;border-radius:999px;background:var(--line-soft);overflow:hidden;min-width:90px}
+  .bar>i{display:block;height:100%;border-radius:999px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line-soft)}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .tag{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--faint)}
+  .tag.new{color:var(--dD);border-color:var(--dD)}
+  .reset{font-family:var(--mono);font-size:11px;color:var(--faint);background:none;border:1px solid var(--line);border-radius:7px;padding:5px 9px;cursor:pointer}
+  .reset:hover{border-color:var(--dD);color:var(--dD)}
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .topbar h2{margin:0;font-size:20px}
+  .topbar .sp{margin-left:auto}
+  .lvl{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+  .dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .hidden{display:none}
+  a.back{color:var(--brand-ink);font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">OBMEP · Área do Professor</p>
+  <h1>Painel do Professor</h1>
+  <p class="lede">Acompanhe o progresso da sua turma na 2ª fase. <a class="back" href="./index.html">← voltar ao estudo</a></p>
+
+  <div class="card login" id="loginCard">
+    <label class="fld"><span>Turma</span><select id="tClass"><option value="">Carregando…</option></select></label>
+    <label class="fld"><span>PIN do professor</span><input id="tPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" /></label>
+    <p class="msg" id="tMsg"></p>
+    <button class="btn" id="tGo">Entrar</button>
+  </div>
+
+  <div class="card hidden" id="board">
+    <div class="topbar">
+      <h2 id="boardTitle"></h2>
+      <span class="sp"></span>
+      <span id="boardSummary" class="lede" style="margin:0"></span>
+      <button class="reset" id="tLogout">sair</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table id="rosterTable"><thead><tr>
+        <th>Aluno</th><th>Conta</th>
+        <th class="num"><span class="lvl"><span class="dot" style="background:var(--n1)"></span>N1</span></th>
+        <th class="num"><span class="lvl"><span class="dot" style="background:var(--n2)"></span>N2</span></th>
+        <th class="num"><span class="lvl"><span class="dot" style="background:var(--n3)"></span>N3</span></th>
+        <th class="num">Total</th><th></th>
+      </tr></thead><tbody id="rosterBody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<script>
+const API="/api/obmep";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const PER_LEVEL=30; // 5 anos × 6 questões
+
+async function loadClasses(){
+  const sel=$("#tClass");
+  try{ const r=await fetch(`${API}/classes`,{credentials:"same-origin"});
+    if(r.status===503){ sel.innerHTML=`<option value="">Backend não configurado</option>`; $("#tMsg").textContent="Defina as variáveis de ambiente no Vercel."; return; }
+    const d=await r.json(); sel.innerHTML=`<option value="">Selecione…</option>`+(d.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  }catch{ sel.innerHTML=`<option value="">Erro ao carregar</option>`; }
+}
+async function login(){
+  const classId=$("#tClass").value, pin=$("#tPin").value, msg=$("#tMsg");
+  if(!classId){ msg.textContent="Selecione a turma."; return; }
+  if(!pin){ msg.textContent="Digite o PIN do professor."; return; }
+  msg.textContent="Entrando…";
+  try{
+    const r=await fetch(`${API}/teacher/session`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({classId,pin})});
+    if(r.status===401){ msg.textContent="PIN incorreto."; return; }
+    if(!r.ok){ msg.textContent="Não foi possível entrar."; return; }
+    msg.textContent=""; await showBoard();
+  }catch{ msg.textContent="Erro de conexão."; }
+}
+function levelCounts(items){
+  const c={1:0,2:0,3:0};
+  for(const k of items){ if(k.slice(0,2)==="q:"){ const lv=+k.slice(2,3); if(c[lv]!==undefined) c[lv]++; } }
+  return c;
+}
+function barCell(done){ const pct=Math.round(done/PER_LEVEL*100);
+  return `<td class="num">${done}/${PER_LEVEL}<div class="bar"><i style="width:${pct}%;background:var(--brand)"></i></div></td>`; }
+async function showBoard(){
+  const r=await fetch(`${API}/teacher/overview`,{credentials:"same-origin"});
+  if(r.status===401){ $("#board").classList.add("hidden"); $("#loginCard").classList.remove("hidden"); return; }
+  const d=await r.json();
+  $("#loginCard").classList.add("hidden"); $("#board").classList.remove("hidden");
+  $("#boardTitle").textContent=d.class.name;
+  const studs=d.students||[];
+  const claimed=studs.filter(s=>s.claimed).length;
+  $("#boardSummary").textContent=`${studs.length} alunos · ${claimed} com conta ativa`;
+  $("#rosterBody").innerHTML=studs.map(s=>{
+    const c=levelCounts(s.items||[]); const total=c[1]+c[2]+c[3];
+    return `<tr>
+      <td>${esc(s.name)}</td>
+      <td>${s.claimed?`<span class="tag">ativa</span>`:`<span class="tag new">não ativada</span>`}</td>
+      ${barCell(c[1])}${barCell(c[2])}${barCell(c[3])}
+      <td class="num">${total}/90</td>
+      <td>${s.claimed?`<button class="reset" data-reset="${s.id}" data-name="${esc(s.name)}">redefinir PIN</button>`:""}</td>
+    </tr>`;
+  }).join("");
+}
+document.addEventListener("click",async e=>{
+  if(e.target.id==="tGo") return login();
+  if(e.target.id==="tLogout"){ await fetch(`${API}/logout`,{method:"POST",credentials:"same-origin"}); location.reload(); return; }
+  const rb=e.target.closest("[data-reset]");
+  if(rb){ if(!confirm(`Redefinir o PIN de ${rb.dataset.name}? O aluno criará um novo PIN no próximo login.`)) return;
+    await fetch(`${API}/teacher/reset-pin`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId:rb.dataset.reset})});
+    showBoard();
+  }
+});
+$("#tPin").addEventListener("keydown",e=>{ if(e.key==="Enter") login(); });
+
+loadClasses();
+showBoard(); // se já houver cookie de professor válido, entra direto
+</script>
+</body>
+</html>
