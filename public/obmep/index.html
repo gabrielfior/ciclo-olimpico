@@ -580,7 +580,7 @@ function itemKeysToState(map){
 function loadLocal(){ return { qprog: prefs.get("qprog",{}), examProg: prefs.get("examProg",{}) }; }
 async function loadProgress(){
   try{
-    const r=await fetch(`${API}/progress`,{credentials:"same-origin"});
+    const r=await fetch(`${API}/progress`,{credentials:"same-origin",cache:"no-store"});
     if(r.status===503){ session.mode="local"; return loadLocal(); }
     session.mode="remote";
     if(r.status===401){ session.student=null; prefs.set("student",null); return {qprog:{},examProg:{}}; }
@@ -884,13 +884,16 @@ function openLogin(msg){
   if(session.mode!=="remote") return;
   $("#loginModal").hidden=false;
   const m=$("#loginMsg"); m.textContent=msg||""; m.className="modal-msg";
-  $("#loginPin").value=""; populateClasses();
+  $("#loginPin").value="";
+  $("#loginName").innerHTML=`<option value="">Selecione a turma primeiro</option>`;  // limpa estado antigo
+  $("#pinLabel").textContent="PIN (4 dígitos)";
+  populateClasses();
 }
 function closeLogin(){ $("#loginModal").hidden=true; }
 async function populateClasses(){
   const sel=$("#loginClass");
   try{
-    const r=await fetch(`${API}/classes`,{credentials:"same-origin"}); const d=await r.json();
+    const r=await fetch(`${API}/classes`,{credentials:"same-origin",cache:"no-store"}); const d=await r.json();
     const list=d.classes||[];
     sel.innerHTML=`<option value="">Selecione…</option>`+list.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
     if(session.student && session.student.classId){ sel.value=session.student.classId; onClassChange(); }
@@ -901,7 +904,7 @@ async function onClassChange(){
   if(!cid){ nameSel.innerHTML=`<option value="">Selecione a turma primeiro</option>`; return; }
   nameSel.innerHTML=`<option>Carregando…</option>`;
   try{
-    const r=await fetch(`${API}/classes/${cid}/students`,{credentials:"same-origin"}); const d=await r.json();
+    const r=await fetch(`${API}/classes/${cid}/students`,{credentials:"same-origin",cache:"no-store"}); const d=await r.json();
     nameSel.innerHTML=`<option value="">Selecione seu nome…</option>`+(d.students||[]).map(s=>`<option value="${s.id}" data-claimed="${s.claimed?1:0}">${esc(s.name)}${s.claimed?"":" (novo)"}</option>`).join("");
   }catch{ nameSel.innerHTML=`<option value="">Erro ao carregar</option>`; }
   updatePinLabel();

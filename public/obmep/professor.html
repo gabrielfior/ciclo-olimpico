@@ -30,6 +30,8 @@
   table{width:100%;border-collapse:collapse;font-size:14px}
   th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line-soft)}
   th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  .thsub{display:block;margin-top:3px;font-weight:400;text-transform:none;letter-spacing:0;font-size:9.5px;color:var(--faint);opacity:.85;white-space:nowrap}
+  th .lvl{font-size:11.5px;color:var(--ink)}
   td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
   .tag{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--faint)}
   .tag.new{color:var(--dD);border-color:var(--dD)}
@@ -67,10 +69,10 @@
     <div style="overflow-x:auto">
       <table id="rosterTable"><thead><tr>
         <th>Aluno</th><th>Conta</th>
-        <th class="num"><span class="lvl"><span class="dot" style="background:var(--n1)"></span>N1</span></th>
-        <th class="num"><span class="lvl"><span class="dot" style="background:var(--n2)"></span>N2</span></th>
-        <th class="num"><span class="lvl"><span class="dot" style="background:var(--n3)"></span>N3</span></th>
-        <th class="num">Total</th><th></th>
+        <th class="num"><span class="lvl"><span class="dot" style="background:var(--n1)"></span>Nível 1</span><span class="thsub">6º–7º ano · concl./30</span></th>
+        <th class="num"><span class="lvl"><span class="dot" style="background:var(--n2)"></span>Nível 2</span><span class="thsub">8º–9º ano · concl./30</span></th>
+        <th class="num"><span class="lvl"><span class="dot" style="background:var(--n3)"></span>Nível 3</span><span class="thsub">Ensino Médio · concl./30</span></th>
+        <th class="num">Total<span class="thsub">2ª fase · concl./90</span></th><th></th>
       </tr></thead><tbody id="rosterBody"></tbody></table>
     </div>
   </div>
@@ -84,7 +86,7 @@ const PER_LEVEL=30; // 5 anos × 6 questões
 
 async function loadClasses(){
   const sel=$("#tClass");
-  try{ const r=await fetch(`${API}/classes`,{credentials:"same-origin"});
+  try{ const r=await fetch(`${API}/classes`,{credentials:"same-origin",cache:"no-store"});
     if(r.status===503){ sel.innerHTML=`<option value="">Backend não configurado</option>`; $("#tMsg").textContent="Defina as variáveis de ambiente no Vercel."; return; }
     const d=await r.json(); sel.innerHTML=`<option value="">Selecione…</option>`+(d.classes||[]).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
   }catch{ sel.innerHTML=`<option value="">Erro ao carregar</option>`; }
@@ -109,7 +111,7 @@ function levelCounts(items){
 function barCell(done){ const pct=Math.round(done/PER_LEVEL*100);
   return `<td class="num">${done}/${PER_LEVEL}<div class="bar"><i style="width:${pct}%;background:var(--brand)"></i></div></td>`; }
 async function showBoard(){
-  const r=await fetch(`${API}/teacher/overview`,{credentials:"same-origin"});
+  const r=await fetch(`${API}/teacher/overview`,{credentials:"same-origin",cache:"no-store"});
   if(r.status===401){ $("#board").classList.add("hidden"); $("#loginCard").classList.remove("hidden"); return; }
   const d=await r.json();
   $("#loginCard").classList.add("hidden"); $("#board").classList.remove("hidden");
