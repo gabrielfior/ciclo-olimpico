@@ -4,40 +4,53 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OBMEP · Central de Estudos — 2ª Fase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <style>
+  /* LIGHT = caderno quadriculado (notebook paper) */
   :root {
-    --bg: #f4f6f4; --raise: #ffffff; --ink: #14201a; --muted: #55635b; --faint: #8b968f;
-    --brand: #1f8a4c; --brand-ink: #14603a; --brand-soft: rgba(31,138,76,0.12);
-    --n1: #0e8a9c; --n2: #6d4bd8; --n3: #c9781f;
-    --line: rgba(20,32,26,0.12); --line-soft: rgba(20,32,26,0.07);
-    --shadow: 0 16px 40px -22px rgba(15,40,25,0.5), 0 2px 6px -3px rgba(15,40,25,0.2);
-    --dF: #2f9e44; --dM: #c9781f; --dD: #d1495b;
-    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --bg: #f5f6ef; --raise: #ffffff; --ink: #1b2140; --muted: #5a6180; --faint: #99a0b6;
+    --brand: #ff5a3c; --brand-ink: #d43f22; --brand-soft: rgba(255,90,60,0.12);
+    --n1: #1f9aa6; --n2: #6d4bd8; --n3: #e08029;
+    --line: rgba(27,33,64,0.15); --line-soft: rgba(27,33,64,0.08);
+    --grid: rgba(43,76,150,0.06); --gold: #d99a2b; --ring-track: rgba(27,33,64,0.10);
+    --shadow: 0 14px 34px -20px rgba(20,30,70,0.35), 0 2px 5px -3px rgba(20,30,70,0.18);
+    --dF: #2e9e5b; --dM: #d98a2a; --dD: #e24c4b;
+    --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
+  /* DARK = lousa (chalkboard) */
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0d1411; --raise: #131d18; --ink: #e7efe9; --muted: #9aa79f; --faint: #6a766e;
-      --brand: #38c47a; --brand-ink: #8fe6b6; --brand-soft: rgba(56,196,122,0.16);
-      --n1: #2fc0d3; --n2: #a48bff; --n3: #e9a94b;
-      --line: rgba(231,239,233,0.15); --line-soft: rgba(231,239,233,0.08);
+      --bg: #14201b; --raise: #1c2a24; --ink: #eaf1ea; --muted: #a7b7ad; --faint: #7f9086;
+      --brand: #ff6e4e; --brand-ink: #ffb59f; --brand-soft: rgba(255,110,78,0.16);
+      --n1: #46c7cf; --n2: #a48cff; --n3: #f4a24e;
+      --line: rgba(234,241,234,0.14); --line-soft: rgba(234,241,234,0.07);
+      --grid: rgba(220,235,225,0.05); --gold: #f0c766; --ring-track: rgba(234,241,234,0.12);
       --shadow: 0 20px 46px -22px rgba(0,0,0,0.7), 0 2px 8px -3px rgba(0,0,0,0.6);
-      --dF: #4ade80; --dM: #e9a94b; --dD: #f4808f;
+      --dF: #4ade80; --dM: #f0b24e; --dD: #f4808f;
     }
   }
   :root[data-theme="light"] {
-    --bg:#f4f6f4;--raise:#fff;--ink:#14201a;--muted:#55635b;--faint:#8b968f;--brand:#1f8a4c;--brand-ink:#14603a;--brand-soft:rgba(31,138,76,.12);
-    --n1:#0e8a9c;--n2:#6d4bd8;--n3:#c9781f;--line:rgba(20,32,26,.12);--line-soft:rgba(20,32,26,.07);
-    --shadow:0 16px 40px -22px rgba(15,40,25,.5),0 2px 6px -3px rgba(15,40,25,.2);--dF:#2f9e44;--dM:#c9781f;--dD:#d1495b;
+    --bg:#f5f6ef;--raise:#ffffff;--ink:#1b2140;--muted:#5a6180;--faint:#99a0b6;--brand:#ff5a3c;--brand-ink:#d43f22;--brand-soft:rgba(255,90,60,.12);
+    --n1:#1f9aa6;--n2:#6d4bd8;--n3:#e08029;--line:rgba(27,33,64,.15);--line-soft:rgba(27,33,64,.08);--grid:rgba(43,76,150,.06);--gold:#d99a2b;--ring-track:rgba(27,33,64,.10);
+    --shadow:0 14px 34px -20px rgba(20,30,70,.35),0 2px 5px -3px rgba(20,30,70,.18);--dF:#2e9e5b;--dM:#d98a2a;--dD:#e24c4b;
   }
   :root[data-theme="dark"] {
-    --bg:#0d1411;--raise:#131d18;--ink:#e7efe9;--muted:#9aa79f;--faint:#6a766e;--brand:#38c47a;--brand-ink:#8fe6b6;--brand-soft:rgba(56,196,122,.16);
-    --n1:#2fc0d3;--n2:#a48bff;--n3:#e9a94b;--line:rgba(231,239,233,.15);--line-soft:rgba(231,239,233,.08);
-    --shadow:0 20px 46px -22px rgba(0,0,0,.7),0 2px 8px -3px rgba(0,0,0,.6);--dF:#4ade80;--dM:#e9a94b;--dD:#f4808f;
+    --bg:#14201b;--raise:#1c2a24;--ink:#eaf1ea;--muted:#a7b7ad;--faint:#7f9086;--brand:#ff6e4e;--brand-ink:#ffb59f;--brand-soft:rgba(255,110,78,.16);
+    --n1:#46c7cf;--n2:#a48cff;--n3:#f4a24e;--line:rgba(234,241,234,.14);--line-soft:rgba(234,241,234,.07);--grid:rgba(220,235,225,.05);--gold:#f0c766;--ring-track:rgba(234,241,234,.12);
+    --shadow:0 20px 46px -22px rgba(0,0,0,.7),0 2px 8px -3px rgba(0,0,0,.6);--dF:#4ade80;--dM:#f0b24e;--dD:#f4808f;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0; color: var(--ink); font-family: var(--sans); line-height: 1.5; -webkit-font-smoothing: antialiased;
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
   a { color: inherit; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 100px; }
 
@@ -258,6 +271,59 @@
   .modal-go:hover { filter: brightness(1.06); }
   .modal-foot { margin: 14px 0 0; font-size: 11.5px; color: var(--faint); line-height: 1.5; }
 
+  /* ===================== Caderno × Lousa reskin ===================== */
+  h1, .group-title b, .exam h3, .topcard h3, .week h4, .prog-card .n,
+  .modal h2, .ring-in b, .countdown-big, .seg button, .btn, .zoom, .modal-go { font-family: var(--display); }
+
+  header.top { background: transparent; border-bottom: 1.5px solid var(--line); }
+  .kicker { color: var(--brand-ink); }
+  h1 { font-weight: 800; letter-spacing: -0.03em; }
+  h1 em { color: var(--brand); font-style: normal; }
+  .lede { max-width: 52ch; }
+
+  /* hero + medal ring — the signature */
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; margin-top: 26px; }
+  .hero-left { min-width: 0; }
+  .datepick { display: inline-flex; flex-direction: column; gap: 5px; }
+  .datepick span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  .datepick input[type="date"] { font-family: var(--mono); font-size: 14px; color: var(--ink); background: var(--raise); border: 1.5px solid var(--line); border-radius: 9px; padding: 8px 10px; }
+  .countdown-big { font-weight: 800; font-size: clamp(22px, 4.5vw, 30px); color: var(--brand-ink); margin: 14px 0 0; letter-spacing: -.01em; }
+  .tally { margin-top: 12px; font-family: var(--mono); font-size: 13px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+  .tally b { color: var(--ink); }
+  .tally-sep { color: var(--faint); }
+  .hero .bar { height: 12px; max-width: 340px; margin-top: 14px; background: transparent; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+  .hero .bar > i { display: block; height: 100%; background: var(--brand); transition: width .5s ease; }
+  .medal { display: grid; place-items: center; gap: 6px; }
+  .ring { --pct: 0; width: 138px; height: 138px; border-radius: 50%; position: relative; display: grid; place-items: center;
+    background: conic-gradient(var(--brand) calc(var(--pct) * 1%), var(--ring-track) 0); box-shadow: var(--shadow); transition: background .6s ease; }
+  .ring::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: var(--raise); border: 1px solid var(--line-soft); }
+  .ring.full { background: conic-gradient(var(--gold), var(--gold)); }
+  .ring-in { position: relative; text-align: center; line-height: 1; }
+  .ring-in b { display: block; font-size: 40px; color: var(--ink); }
+  .ring-in i { font-style: normal; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .ring-in small { display: block; margin-top: 5px; font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } .medal { justify-self: flex-start; } }
+
+  /* view tabs — active filled with ink (the chalkboard); coral is reserved for actions */
+  .seg { border-width: 1.5px; }
+  .seg button { font-weight: 600; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  @media (prefers-color-scheme: dark) { .seg button[aria-pressed="true"] { color: var(--bg); } }
+  :root[data-theme="dark"] .seg button[aria-pressed="true"] { color: var(--bg); }
+  :root[data-theme="light"] .seg button[aria-pressed="true"] { color: var(--bg); }
+
+  /* cards become paper "folhas": drop the heavy accent rails, keep level identity in the tags */
+  .exam, .topcard { border-left: 1.5px solid var(--line); }
+  .week { border-top: 1.5px solid var(--line); }
+  .group-title b { font-size: 22px; font-weight: 800; }
+  .pill { font-family: var(--mono); border-radius: 7px; }
+  .btn { border-width: 1.5px; font-weight: 600; }
+  .zoom { font-weight: 600; }
+  .modal h2, .modal-go, .countdown-big { font-weight: 800; }
+  /* difficulty counts read like little rubber stamps */
+  .tdist .dtag { transform: rotate(-1.5deg); }
+  .tdist .dtag:nth-child(2) { transform: rotate(1deg); }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
@@ -284,26 +350,21 @@
     </p>
     <h1>Rumo à <em>2ª Fase</em> da OBMEP</h1>
     <p class="lede">Provas e soluções da 2ª fase (2021–2025), com as <b>90 questões classificadas por tema e dificuldade</b>. Estude por tópico, siga o plano de 8 semanas temático e acompanhe seu progresso.</p>
-    <div class="dash">
-      <div class="card-metric">
-        <div class="label">Data da sua prova</div>
-        <input type="date" id="examDate" />
-        <div class="sub" id="countdown">—</div>
-      </div>
-      <div class="card-metric">
-        <div class="label">Questões catalogadas</div>
-        <div class="big" id="mTotal">90</div>
-        <div class="sub">5 anos × 3 níveis × 6 questões</div>
-      </div>
-      <div class="card-metric">
-        <div class="label">Questões praticadas</div>
-        <div class="big"><span id="mPct">0</span>%</div>
+    <div class="hero">
+      <div class="hero-left">
+        <label class="datepick"><span>Sua prova é em</span><input type="date" id="examDate" /></label>
+        <div class="countdown-big" id="countdown">—</div>
+        <div class="tally">
+          <span><b id="mDone">0</b> / <span id="mTot2">90</span> questões feitas</span>
+          <span class="tally-sep">·</span>
+          <span><b id="mTotal">90</b> no acervo</span>
+        </div>
         <div class="bar"><i id="mBar" style="width:0%"></i></div>
       </div>
-      <div class="card-metric">
-        <div class="label">Feitas</div>
-        <div class="big"><span id="mDone">0</span><span style="font-size:16px;color:var(--faint)"> / <span id="mTot2">90</span></span></div>
-        <div class="sub">marque ao resolver cada questão</div>
+      <div class="medal">
+        <div class="ring" id="ring" style="--pct:0">
+          <span class="ring-in"><b id="mPct">0</b><i>%</i><small>da medalha</small></span>
+        </div>
       </div>
     </div>
   </div>
@@ -625,6 +686,7 @@ function renderMetrics(){
   const pct = Math.round(done/total*100);
   $("#mDone").textContent = done; $("#mTot2").textContent = total; $("#mTotal").textContent = total;
   $("#mPct").textContent = pct; $("#mBar").style.width = pct + "%";
+  const ring = $("#ring"); if (ring) { ring.style.setProperty("--pct", pct); ring.classList.toggle("full", pct >= 100); }
 }
 function toggleQ(id,val){ if(gateBlocks()) return; if(val) state.qprog[id]=true; else delete state.qprog[id]; saveItem("q:"+id,val); renderMetrics(); }
 
